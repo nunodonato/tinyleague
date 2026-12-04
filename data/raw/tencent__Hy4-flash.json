@@ -147,61 +147,90 @@
       "notes": "Tencent-internal WorkIndex benchmark (no other roster model reports it). Image question answering; strong on small text, thin lines, local targets."
     },
     {
+      "benchmark": "Terminal-Bench 4.1",
+      "subtask": "AA run",
+      "score": 17.17,
+      "metric": "%",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+      "notes": "AA reports 17.17 on Terminal-Bench 4.1 (identical to its 4.0 run); the card has no 4.1 figure."
+    },
+    {
       "benchmark": "AA-Briefcase 1.1",
-      "score": 1445,
+      "subtask": "overall",
+      "score": 1329,
       "metric": "points",
       "source": "artificial-analysis",
-      "source_url": "https://artificialanalysis.ai/models/tencent-hy4",
-      "notes": "AA Elo (briefcase, overall). AA's independent run."
+      "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+      "notes": "AA Elo 1328.83 (briefcase, overall). AA's independent run."
     },
     {
       "benchmark": "FrontierCode 2.0",
       "subtask": "AA FrontierCode-AA 2.0",
-      "score": 31.4,
+      "score": 20.0,
       "metric": "%",
       "source": "artificial-analysis",
-      "source_url": "https://artificialanalysis.ai/models/tencent-hy4",
-      "notes": "AA's independent run; the card has no FrontierCode figure."
+      "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+      "notes": "AA's independent run (19.955); the card has no FrontierCode figure."
     },
     {
       "benchmark": "Terminal-Bench Science 0.1",
-      "score": 12.9,
+      "score": 4.3,
       "metric": "%",
       "source": "artificial-analysis",
-      "source_url": "https://artificialanalysis.ai/models/tencent-hy4",
-      "notes": "AA row 'Terminal-Bench-Science 0.1'; AA's own run."
+      "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+      "notes": "AA row 'Terminal-Bench-Science 0.1' (4.286); AA's own run."
     },
     {
       "benchmark": "GDP.pdf",
       "subtask": "AA all-pass",
-      "score": 21.6,
+      "score": 17.8,
       "metric": "%",
       "source": "artificial-analysis",
-      "source_url": "https://artificialanalysis.ai/models/tencent-hy4"
+      "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash"
     },
     {
       "benchmark": "AA-Omniscience Index",
-      "score": 5.4,
+      "subtask": "v1.1",
+      "score": -24.67,
       "metric": "idx",
       "source": "artificial-analysis",
-      "source_url": "https://artificialanalysis.ai/models/tencent-hy4",
+      "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
       "notes": "AA v1.1 index; negative values are normal."
     },
     {
       "benchmark": "AA-Omniscience Accuracy",
       "subtask": "v1.1",
-      "score": 50.0,
+      "score": 35.2,
       "metric": "%",
       "source": "artificial-analysis",
-      "source_url": "https://artificialanalysis.ai/models/tencent-hy4"
+      "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash"
     },
     {
       "benchmark": "AA-Omniscience Non-Hallucination",
       "subtask": "v1.1",
-      "score": 10.9,
+      "score": 7.61,
       "metric": "%",
       "source": "artificial-analysis",
-      "source_url": "https://artificialanalysis.ai/models/tencent-hy4"
+      "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+      "notes": "AA hallucination rate 92.39%, so non-hallucination = 7.61%."
+    },
+    {
+      "benchmark": "CritPt",
+      "subtask": "v2, hard subset",
+      "score": 31.0,
+      "metric": "%",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+      "notes": "AA field critptAgenticHard (0.31)."
+    },
+    {
+      "benchmark": "AutomationBench-AA",
+      "score": 61.0,
+      "metric": "%",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+      "notes": "AA's independent run (60.97), distinct from the card's AutomationBench v1.0.6 figure."
     }
   ],
   "gaps": [
@@ -218,11 +247,10 @@
     "AA-LCR",
     "MATH500",
     "MMLU-Pro",
-    "HLE (no tools): the card only reports the HLE-Full with-tools figure",
     "Base-model few-shot table exists on the card but belongs to Hy4 flash-base, not this instruct checkpoint",
-    "AA cross-check 2026-11-21: AA publishes no GPQA, MMLU-Pro, IFEval, AIME, SciCode, AA-LCR or τ³-bench value for this model."
+    "AA cross-check 2026-12-04: AA publishes no GPQA, MMLU-Pro, IFEval, AIME, SciCode, AA-LCR, τ³-bench, MLCR-AA or MMMU-Pro value for this model; AA's FrontierPhysics (4.58) has no roster column and is not recorded."
   ],
-  "retrieved_at": "2026-11-21T12:00:00Z",
+  "retrieved_at": "2026-12-04T09:00:00Z",
   "conflicts": [
     {
       "benchmark": "Terminal-Bench 4",
@@ -232,11 +260,11 @@
           "source": "huggingface-model-card (Claude Code harness)"
         },
         {
-          "score": 37.37,
+          "score": 17.17,
           "source": "artificial-analysis (Terminal-Bench 4.0)"
         }
       ],
-      "resolution": "The card reports 19.2 under a Claude Code harness; AA's own run scores 37.37. Harness choice moves this benchmark a lot, so the card value stays primary and both are logged."
+      "resolution": "The card reports 19.2 under a Claude Code harness; AA's own run scores 17.17. Harness choice moves this benchmark a lot, so the card value stays primary and both are logged. AA's separate 4.1 run (17.17) is a distinct version column."
     },
     {
       "benchmark": "HLE",
@@ -246,7 +274,7 @@
           "source": "huggingface-model-card (HLE-Full, with tools)"
         },
         {
-          "score": 32.7,
+          "score": 17.9,
           "source": "artificial-analysis (HLE-Diamond, no tools)"
         }
       ],

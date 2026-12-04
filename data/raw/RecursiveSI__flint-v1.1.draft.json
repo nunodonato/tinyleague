@@ -1,0 +1,95 @@
+{
+  "model_id": "RecursiveSI/flint-v1.1",
+  "display_name": "flint-v1.1",
+  "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+  "retrieved_at": "2026-12-02T17:40:10Z",
+  "html_tables": [],
+  "markdown_tables": [
+    [
+      [
+        "Property",
+        "Flint 1.1"
+      ],
+      [
+        "Developer",
+        "Recursive"
+      ],
+      [
+        "Architecture",
+        "Decoder-only mixture-of-experts Transformer"
+      ],
+      [
+        "Total parameters",
+        "39.8B"
+      ],
+      [
+        "Active parameters per token",
+        "Approximately 2.5B, including the output head¹"
+      ],
+      [
+        "Layers",
+        "49: 2 dense layers followed by 47 MoE layers"
+      ],
+      [
+        "Attention",
+        "35 sliding-window layers and 14 full-attention layers"
+      ],
+      [
+        "Sliding window",
+        "513 tokens: the current token and 512 preceding tokens"
+      ],
+      [
+        "Attention heads",
+        "32 query heads and 4 key/value heads; head dimension 128"
+      ],
+      [
+        "Attention normalization",
+        "Per-head QK RMSNorm and learned per-head attention sinks"
+      ],
+      [
+        "Position encoding",
+        "RoPE on sliding-window layers; no positional encoding on full-attention layers"
+      ],
+      [
+        "Experts per MoE layer",
+        "256 routed experts, with 6 selected per token, plus an always-active shared expert"
+      ],
+      [
+        "Documented context configuration",
+        "262,144 tokens, including prompt and generated output"
+      ],
+      [
+        "Vocabulary",
+        "150,144 tokens"
+      ],
+      [
+        "Input / output",
+        "Text / text"
+      ],
+      [
+        "Stated knowledge cutoff",
+        "June 2026"
+      ]
+    ],
+    [
+      [
+        "Setting",
+        "Value"
+      ],
+      [
+        "Temperature",
+        "1.0"
+      ],
+      [
+        "Top-p / top-k",
+        "0.95 / 20"
+      ],
+      [
+        "Output budget for hard problems",
+        "At least 32768 tokens, including reasoning"
+      ]
+    ]
+  ],
+  "sections": [],
+  "raw_chars": 7338
+}

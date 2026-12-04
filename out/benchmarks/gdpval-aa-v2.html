@@ -45,7 +45,10 @@ var r=document.documentElement;r.dataset.theme=dark?'dark':'light';r.dataset.the
   --rose: #c11574;
   --rose-bg: #fdf2fa;
   --amber: #b54708;
-  --amber-bg: #fffaeb;
+  --amber-bg: #fff6e8;
+  --amber-dark: #93370d;
+  --amber-line: #fec84b;
+  --amber-fg: #ffffff;
   /* surfaces that used to be hard-coded */
   --head-bg: rgba(252, 252, 253, .88);
   --head-bg-solid: rgba(252, 252, 253, .97);
@@ -104,7 +107,10 @@ var r=document.documentElement;r.dataset.theme=dark?'dark':'light';r.dataset.the
   --rose: #f472b6;
   --rose-bg: #2f0d22;
   --amber: #fbbf24;
-  --amber-bg: #2e2004;
+  --amber-bg: #3a2a0a;
+  --amber-dark: #fcd34d;
+  --amber-line: #7a5a12;
+  --amber-fg: #211704;
   --head-bg: rgba(11, 14, 19, .86);
   --head-bg-solid: rgba(11, 14, 19, .97);
   --th-bg: #161d28;
@@ -314,6 +320,21 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
 }
 .filters input[type="checkbox"], .chk input { accent-color: var(--accent); }
 .filters .count { margin-left: auto; }
+/* Active filters: the bar is a different colour, the label says "Filtered" and
+   Reset becomes a filled amber button, so a restored filter set from localStorage
+   is obvious on arrival instead of silently hiding rows. */
+.filters.has-filter {
+  background: var(--amber-bg); border-color: var(--amber-line);
+}
+.filters.has-filter .flabel { color: var(--amber); }
+.filters.has-filter .count { color: var(--amber); font-weight: 650; }
+.filters.has-filter #freset {
+  background: var(--amber); border-color: transparent;
+  color: var(--amber-fg); font-weight: 700;
+}
+.filters.has-filter #freset:hover {
+  background: var(--amber-dark); color: var(--amber-fg);
+}
 .select { height: 32px; padding: 0 8px; background: var(--surface); color: var(--ink-2);
           border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 12.5px; }
 .chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
@@ -483,6 +504,17 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .picker h3 { margin: 4px 4px 10px; font-size: 12px; letter-spacing: .06em;
              text-transform: uppercase; color: var(--muted); }
 .picker .search { width: 100%; max-width: none; margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px;
+         max-height: 120px; overflow-y: auto; }
+.chips:empty { display: none; }
+.chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+        padding: 2px 6px 2px 9px; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--accent-soft); color: var(--accent-dark);
+        font: inherit; font-size: 12px; line-height: 1.6; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip-x { color: var(--muted); font-size: 14px; line-height: 1; }
+.chip:hover .chip-x { color: var(--accent-dark); }
 .plist { max-height: 58vh; overflow: auto; margin: 0; padding: 0; list-style: none; }
 .plist li { display: flex; align-items: center; gap: 8px; padding: 5px 4px;
             border-radius: 6px; font-size: 13px; }
@@ -572,17 +604,17 @@ footer a { color: var(--accent-dark); }
 
 <div class="crumb"><a href="../index.html">Home</a> / <a href="../benchmarks.html">Benchmarks</a> / Agentic</div>
 <h1>GDPval-AA-V2 <span class="pill domain">Agentic</span></h1>
-<p class="lede">8 of 45 tracked models report a score for this benchmark.
+<p class="lede">8 of 48 tracked models report a score for this benchmark.
 Highest reasoning level where a card reports several.</p>
 
 
 <div class="filters" id="filters">
-  <span class="flabel">Filter</span>
+  <span class="flabel" id="flabel">Filter</span>
   <label>min <input id="fmin" type="number" min="0" step="0.5" placeholder="1.5" aria-label="Minimum parameters (B)">B</label>
   <label>max <input id="fmax" type="number" min="0" step="0.5" placeholder="285" aria-label="Maximum parameters (B)">B</label>
   <label><input type="checkbox" id="fmoe"> MoE only</label>
   <label><input type="checkbox" id="fvis"> Vision only</label>
-  <button type="button" class="icon-btn" id="freset">Reset</button>
+  <button type="button" class="icon-btn" id="freset" title="Clear all filters">Reset</button>
   <span class="count" id="fcount"></span>
 </div>
 <div class="tbl-wrap" style="margin-top:14px"><table class="tbl">
@@ -596,7 +628,7 @@ tech report; missing models are not estimated. Versions are never pooled.</p>
 </main>
 <footer><div class="inner">
   <span>Created and maintained by <a href="https://www.nunodonato.com" target="_blank" rel="noopener">www.nunodonato.com</a></span>
-  <span>45 models · 117 benchmarks · <a href="https://github.com/nunodonato/tinyleague" target="_blank" rel="noopener">source</a> · <a href="https://discord.gg/DQ6E6eJZVJ" target="_blank" rel="noopener">Discord</a> · <a href="https://tinyleague.org/feed.xml">RSS</a></span>
+  <span>48 models · 123 benchmarks · <a href="https://github.com/nunodonato/tinyleague" target="_blank" rel="noopener">source</a> · <a href="https://discord.gg/DQ6E6eJZVJ" target="_blank" rel="noopener">Discord</a> · <a href="https://tinyleague.org/feed.xml">RSS</a></span>
 </div></footer>
 <script>
 (function(){var b=document.getElementById('theme');if(!b)return;
@@ -643,14 +675,30 @@ paint();})();
 
 
 (function(){
+ var bar=document.getElementById('filters');
  var el={min:document.getElementById('fmin'),max:document.getElementById('fmax'),
    moe:document.getElementById('fmoe'),vis:document.getElementById('fvis'),
-   reset:document.getElementById('freset'),count:document.getElementById('fcount')};
+   reset:document.getElementById('freset'),count:document.getElementById('fcount'),
+   label:document.getElementById('flabel')};
  if(!el.min)return;
  var st={min:'',max:'',moe:false,vis:false};
  try{var s=JSON.parse(localStorage.getItem('tl-filters')||'{}');
      Object.assign(st,s);}catch(e){}
  el.min.value=st.min;el.max.value=st.max;el.moe.checked=!!st.moe;el.vis.checked=!!st.vis;
+ // A filter is "on" when a bound is actually typed, not merely when a field exists.
+ // This is what paints the bar amber after a revisit restores tl-filters.
+ function isOn(){
+   return String(el.min.value).trim()!==''||String(el.max.value).trim()!==''||
+     el.moe.checked||el.vis.checked;
+ }
+ function summary(){
+   var p=[];
+   if(String(el.min.value).trim()!=='')p.push('\u2265'+el.min.value+'B');
+   if(String(el.max.value).trim()!=='')p.push('\u2264'+el.max.value+'B');
+   if(el.moe.checked)p.push('MoE');
+   if(el.vis.checked)p.push('Vision');
+   return p.join(' \u00b7 ');
+ }
  function apply(){
    var mn=parseFloat(el.min.value),mx=parseFloat(el.max.value),n=0;
    var rows=document.querySelectorAll('[data-params]');
@@ -663,9 +711,13 @@ paint();})();
      r.dataset.f=ok?'1':'0';
      if(ok)n++;
    }
+   var on=isOn(),why=summary();
+   if(bar){bar.classList.toggle('has-filter',on);
+     bar.title=on?'Filters are active: '+why+' \u2014 Reset shows every model.':'';}
+   if(el.label){el.label.textContent=on?'Filtered':'Filter';}
    if(el.count){el.count.style.display=rows.length?'':'none';
-     if(rows.length)el.count.textContent=n+' of '+rows.length+' models';}
-   window.TL_FILTER={mn:mn,mx:mx,moe:el.moe.checked,vis:el.vis.checked};
+     if(rows.length)el.count.textContent='Showing '+n+' of '+rows.length+' models';}
+   window.TL_FILTER={mn:mn,mx:mx,moe:el.moe.checked,vis:el.vis.checked,on:on};
    try{localStorage.setItem('tl-filters',JSON.stringify({min:el.min.value,
      max:el.max.value,moe:el.moe.checked,vis:el.vis.checked}));}catch(e){}
    if(window.TL_APPLY)window.TL_APPLY();

@@ -1,0 +1,157 @@
+{
+  "model_id": "openbmb/MiniCPM5-15B-A2.5B",
+  "display_name": "MiniCPM5-15B-A2.5B",
+  "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+  "retrieved_at": "2026-12-03T15:17:57Z",
+  "html_tables": [],
+  "markdown_tables": [
+    [
+      [
+        "Backend",
+        "Model format / use case",
+        "Cookbook",
+        "Agent Skill"
+      ],
+      [
+        "HF Transformers",
+        "BF16 / FP16 local Python inference, GPU + CPU",
+        "[transformers.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/transformers.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-transformers/SKILL.md)"
+      ],
+      [
+        "vLLM",
+        "BF16 / FP16 OpenAI server",
+        "[vllm.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/vllm.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-vllm/SKILL.md)"
+      ],
+      [
+        "SGLang",
+        "BF16 / FP16 OpenAI server, recommended for tool calling",
+        "[sglang.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/sglang.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-sglang/SKILL.md)"
+      ],
+      [
+        "llama.cpp",
+        "GGUF local inference, CPU/GPU",
+        "[llama_cpp.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/llama_cpp.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-llama-cpp/SKILL.md)"
+      ],
+      [
+        "Ollama",
+        "GGUF local on-device runtime",
+        "[ollama.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/ollama.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-ollama/SKILL.md)"
+      ],
+      [
+        "LM Studio",
+        "GGUF desktop app and OpenAI server",
+        "[lmstudio.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/lmstudio.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-lmstudio/SKILL.md)"
+      ],
+      [
+        "MLX-VLM",
+        "MLX affine 4-bit inference on Apple Silicon",
+        "[mlx.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/mlx.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-mlx/SKILL.md)"
+      ],
+      [
+        "vLLM Ascend",
+        "BF16 / FP16 OpenAI server",
+        "[vllm_ascend.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/vllm_ascend.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-vllm-ascend/SKILL.md)"
+      ],
+      [
+        "LiteRT-LM",
+        "`.litertlm` on-device runtime: desktop / server, CPU + GPU",
+        "[litert.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/litert.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-litert/SKILL.md)"
+      ]
+    ],
+    [
+      [
+        "Framework",
+        "Use case",
+        "Cookbook",
+        "Agent Skill"
+      ],
+      [
+        "TRL + PEFT",
+        "LoRA / SFT fine-tuning",
+        "[trl.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/finetune/minicpm5-15b-a2.5b/trl.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-finetune-trl/SKILL.md)"
+      ],
+      [
+        "LLaMA-Factory",
+        "Fine-tuning",
+        "[llamafactory.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/finetune/minicpm5-15b-a2.5b/llamafactory.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-finetune-llamafactory/SKILL.md)"
+      ],
+      [
+        "ms-swift",
+        "Fine-tuning",
+        "[ms_swift.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/finetune/minicpm5-15b-a2.5b/ms_swift.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-finetune-ms-swift/SKILL.md)"
+      ],
+      [
+        "unsloth",
+        "Fine-tuning",
+        "[unsloth.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/finetune/minicpm5-15b-a2.5b/unsloth.md)",
+        "[SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-finetune-unsloth/SKILL.md)"
+      ]
+    ],
+    [
+      [
+        "Chip / Platform",
+        "Precision",
+        "MiniCPM5-15B-A2.5B"
+      ],
+      [
+        "T-Head",
+        "BF16",
+        "[ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-zhenwu-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-zhenwu-FlagOS)"
+      ],
+      [
+        "NVIDIA",
+        "BF16",
+        "[ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-nvidia-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-nvidia-FlagOS)"
+      ],
+      [
+        "Huawei Ascend",
+        "BF16",
+        "[ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-ascend-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-ascend-FlagOS)"
+      ],
+      [
+        "Hygon",
+        "BF16",
+        "[ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-hygon-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-hygon-FlagOS)"
+      ],
+      [
+        "Kunlunxin",
+        "BF16",
+        "[ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-kunlunxin-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-kunlunxin-FlagOS)"
+      ],
+      [
+        "MetaX",
+        "BF16",
+        "[ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-metax-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-metax-FlagOS)"
+      ],
+      [
+        "Moore Threads",
+        "BF16",
+        "[ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-mthreads-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-mthreads-FlagOS)"
+      ],
+      [
+        "Iluvatar",
+        "BF16",
+        "[ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-iluvatar-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-iluvatar-FlagOS)"
+      ],
+      [
+        "ARM CPU",
+        "W4A8",
+        "[ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-W4A8-arm-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-W4A8-arm-FlagOS)"
+      ]
+    ]
+  ],
+  "sections": [],
+  "raw_chars": 102849
+}

@@ -1,5 +1,17 @@
 [
   {
+    "date": "4 Dec 2026",
+    "text": "Added Qwen4-35B-A3B (57B MoE, 3B active, vision); refreshed AA scores for Hy4-flash, MiniCPM5-2B and MiniCPM5-15B; active filters now highlighted in the filter bar; compare picker keeps selections while filtering."
+  },
+  {
+    "date": "3 Dec 2026",
+    "text": "Added MiniCPM5-15B-A2.5B (15B on-device MoE, 2.5B active)."
+  },
+  {
+    "date": "2 Dec 2026",
+    "text": "Added RecursiveSI/flint-v1.1 (40B MoE, 2.5B active, agentic coding)."
+  },
+  {
     "date": "27 Nov 2026",
     "text": "Added Surogate3.7-35B-A3B (36B MoE, 3B active, agentic, vision)."
   },

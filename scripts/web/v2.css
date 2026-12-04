@@ -176,6 +176,21 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
 }
 .filters input[type="checkbox"], .chk input { accent-color: var(--accent); }
 .filters .count { margin-left: auto; }
+/* Active filters: the bar is a different colour, the label says "Filtered" and
+   Reset becomes a filled amber button, so a restored filter set from localStorage
+   is obvious on arrival instead of silently hiding rows. */
+.filters.has-filter {
+  background: var(--amber-bg); border-color: var(--amber-line);
+}
+.filters.has-filter .flabel { color: var(--amber); }
+.filters.has-filter .count { color: var(--amber); font-weight: 650; }
+.filters.has-filter #freset {
+  background: var(--amber); border-color: transparent;
+  color: var(--amber-fg); font-weight: 700;
+}
+.filters.has-filter #freset:hover {
+  background: var(--amber-dark); color: var(--amber-fg);
+}
 .select { height: 32px; padding: 0 8px; background: var(--surface); color: var(--ink-2);
           border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 12.5px; }
 .chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
@@ -345,6 +360,17 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .picker h3 { margin: 4px 4px 10px; font-size: 12px; letter-spacing: .06em;
              text-transform: uppercase; color: var(--muted); }
 .picker .search { width: 100%; max-width: none; margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px;
+         max-height: 120px; overflow-y: auto; }
+.chips:empty { display: none; }
+.chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+        padding: 2px 6px 2px 9px; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--accent-soft); color: var(--accent-dark);
+        font: inherit; font-size: 12px; line-height: 1.6; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip-x { color: var(--muted); font-size: 14px; line-height: 1; }
+.chip:hover .chip-x { color: var(--accent-dark); }
 .plist { max-height: 58vh; overflow: auto; margin: 0; padding: 0; list-style: none; }
 .plist li { display: flex; align-items: center; gap: 8px; padding: 5px 4px;
             border-radius: 6px; font-size: 13px; }

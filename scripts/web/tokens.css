@@ -23,7 +23,10 @@
   --rose: #c11574;
   --rose-bg: #fdf2fa;
   --amber: #b54708;
-  --amber-bg: #fffaeb;
+  --amber-bg: #fff6e8;
+  --amber-dark: #93370d;
+  --amber-line: #fec84b;
+  --amber-fg: #ffffff;
   /* surfaces that used to be hard-coded */
   --head-bg: rgba(252, 252, 253, .88);
   --head-bg-solid: rgba(252, 252, 253, .97);
@@ -82,7 +85,10 @@
   --rose: #f472b6;
   --rose-bg: #2f0d22;
   --amber: #fbbf24;
-  --amber-bg: #2e2004;
+  --amber-bg: #3a2a0a;
+  --amber-dark: #fcd34d;
+  --amber-line: #7a5a12;
+  --amber-fg: #211704;
   --head-bg: rgba(11, 14, 19, .86);
   --head-bg-solid: rgba(11, 14, 19, .97);
   --th-bg: #161d28;

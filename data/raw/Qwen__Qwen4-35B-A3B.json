@@ -1,0 +1,169 @@
+{
+  "model_id": "Qwen/Qwen4-35B-A3B",
+  "scores": [
+    {
+      "benchmark": "DeepSWE 1.1",
+      "score": 61.8,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "notes": "Card benchmark figure."
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "score": 21.2,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "notes": "Card figure; footnote says the score is cited from Artificial Analysis (their 21.21 rounds to 21.2)."
+    },
+    {
+      "benchmark": "FrontierCode 2.0",
+      "score": 16.1,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "notes": "Card figure; footnote says the score is cited from Artificial Analysis (their 16.06 rounds to 16.1)."
+    },
+    {
+      "benchmark": "NL2Repo-Bench",
+      "score": 51.7,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "notes": "Card row 'NL2Repo'."
+    },
+    {
+      "benchmark": "APEX-Agents v1.1",
+      "score": 59.0,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "notes": "Card figure; footnote says the score is cited from the Mercor APEX-Agents leaderboard."
+    },
+    {
+      "benchmark": "AA-Briefcase 1.1",
+      "score": 1486,
+      "metric": "points",
+      "subtask": "overall",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "notes": "Card figure (Elo); footnote says the score is cited from Artificial Analysis (their 1485.79 rounds to 1486)."
+    },
+    {
+      "benchmark": "AutomationBench-AA",
+      "score": 57.9,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "notes": "Card figure; footnote says the score is cited from Artificial Analysis (their 57.89 rounds to 57.9)."
+    },
+    {
+      "benchmark": "HealthBench Professional",
+      "score": 47.4,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "notes": "Card benchmark figure."
+    },
+    {
+      "benchmark": "GPQA Diamond",
+      "score": 86.9,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "notes": "Card row 'GPQA'."
+    },
+    {
+      "benchmark": "Chartography",
+      "score": 27.8,
+      "metric": "%",
+      "subtask": "original",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "notes": "Card row 'ChartoGraphy' with min_pixels 4096x32x32; original setting kept."
+    },
+    {
+      "benchmark": "VideoIndex",
+      "score": 52.9,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "notes": "Card benchmark figure."
+    },
+    {
+      "benchmark": "AA-Omniscience Index",
+      "score": 2.37,
+      "metric": "idx",
+      "subtask": "v1.1",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "notes": "AA model page field omniscience (2.3667). Negative values are normal."
+    },
+    {
+      "benchmark": "AA-Omniscience Accuracy",
+      "score": 18.93,
+      "metric": "%",
+      "subtask": "v1.1",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+    },
+    {
+      "benchmark": "AA-Omniscience Non-Hallucination",
+      "score": 79.56,
+      "metric": "%",
+      "subtask": "v1.1",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "notes": "AA hallucination rate 20.44%, so non-hallucination = 79.56%."
+    },
+    {
+      "benchmark": "GDP.pdf",
+      "score": 15.6,
+      "metric": "%",
+      "subtask": "AA all-pass",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+    },
+    {
+      "benchmark": "Terminal-Bench Science 0.1",
+      "score": 5.24,
+      "metric": "%",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+    },
+    {
+      "benchmark": "HLE",
+      "score": 11.1,
+      "metric": "%",
+      "subtask": "Diamond, no tools",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "notes": "AA field hleDiamond (0.111); recorded as the HLE family with the subset in subtask."
+    },
+    {
+      "benchmark": "MMMU Pro",
+      "score": 76.3,
+      "metric": "%",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+    },
+    {
+      "benchmark": "CritPt",
+      "score": 13.5,
+      "metric": "%",
+      "subtask": "v2, hard subset",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "notes": "AA field critptAgenticHard (0.135)."
+    }
+  ],
+  "gaps": [
+    "Work360: the card reports 42.9 on Qwen's built-in professional-work benchmark, which has no comparable roster column and is not recorded.",
+    "The card's benchmark results are a single figure; no numeric table is published.",
+    "Card/AA report no MMLU-Pro, AIME 2025, AIME 2026, HMMT Feb 2026, SWE-bench Verified, SWE-bench Pro, IFEval, IFBench, SciCode, LiveCodeBench v6, AA-LCR, Terminal-Bench 2.1 or MATH500 value for this model.",
+    "AA publishes no GPQA Diamond, MMLU-Pro, AIME, SciCode, IFBench or AA-LCR number for this model; the card's own GPQA figure is recorded."
+  ],
+  "conflicts": [],
+  "retrieved_at": "2026-12-04T09:00:00Z"
+}

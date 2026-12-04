@@ -243,9 +243,45 @@
       "metric": "%",
       "source": "huggingface-model-card",
       "source_url": "https://huggingface.co/openbmb/MiniCPM5-2B"
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "subtask": "AA run",
+      "score": 0.0,
+      "metric": "%",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/minicpm5-2b",
+      "notes": "AA reports 0.0 on Terminal-Bench 4.1 (and 0.0 on 4.0)."
+    },
+    {
+      "benchmark": "CritPt",
+      "subtask": "v2, full set",
+      "score": 0.29,
+      "metric": "%",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/minicpm5-2b",
+      "notes": "AA field critpt (0.002857); the hard subset is not reported for this model."
+    },
+    {
+      "benchmark": "AutomationBench-AA",
+      "score": 1.8,
+      "metric": "%",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/minicpm5-2b"
+    },
+    {
+      "benchmark": "GDP.pdf",
+      "subtask": "AA all-pass",
+      "score": 1.4,
+      "metric": "%",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/minicpm5-2b"
     }
   ],
-  "gaps": [],
+  "gaps": [
+    "GDPval-AA: AA reports 714.47 on the Elo scale, while the card's GDPval-AA-V2 19.6 is a normalized score; the scales are not mixed, so the card value is kept and the AA Elo is not recorded.",
+    "AA cross-check 2026-12-04: AA's HLE-Diamond 3.8 is a subset figure (the card's HLE 8.9 is the full set), and AA publishes no AA-Briefcase, AA-Omniscience, MMMU-Pro, IFBench or LiveCodeBench v6 value for this model. AA's AA-LCR 59.33, GPQA 70.2, HLE 8.94, SciCode 26.27, τ³-bench Banking 20.8 and Terminal-Bench 2.1 8.61 agree with the card."
+  ],
   "conflicts": [
     {
       "benchmark": "LiveCodeBench Pro 25Q2",
@@ -262,5 +298,5 @@
       "resolution": "Duplicate benchmark entries in the record; kept the highest value (68.0) per the highest-reasoning-level policy. Kept entries: Easy; Medium."
     }
   ],
-  "retrieved_at": "2026-09-07T15:26:28Z"
+  "retrieved_at": "2026-12-04T09:00:00Z"
 }

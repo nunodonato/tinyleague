@@ -132,6 +132,9 @@ CANON_BENCH = {
     "Terminal Bench 4": "Terminal-Bench 4",
     "Terminal-Bench v4": "Terminal-Bench 4",
     "Terminal-Bench 4.0": "Terminal-Bench 4",  # AA spells the same release '4.0'
+    "Terminal Bench 4.1": "Terminal-Bench 4.1",
+    "Terminal-Bench-4.1": "Terminal-Bench 4.1",
+    "Terminal-Bench v4.1": "Terminal-Bench 4.1",
     "GDPVal-AA-V2": "GDPval-AA-V2",
     "AA-Omniscience-Accuracy": "AA-Omniscience Accuracy",
     "AA-Omniscience-Non-Hallucination": "AA-Omniscience Non-Hallucination",

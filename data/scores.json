@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T12:50:44Z",
+  "generated_at": "2026-12-04T09:09:20Z",
   "models": [
     {
       "model_id": "Qwen/Qwen3.8-27B",
@@ -3837,9 +3837,45 @@
           "metric": "%",
           "source": "huggingface-model-card",
           "source_url": "https://huggingface.co/openbmb/MiniCPM5-2B"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "subtask": "AA run",
+          "score": 0.0,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-2b",
+          "notes": "AA reports 0.0 on Terminal-Bench 4.1 (and 0.0 on 4.0)."
+        },
+        {
+          "benchmark": "CritPt",
+          "subtask": "v2, full set",
+          "score": 0.29,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-2b",
+          "notes": "AA field critpt (0.002857); the hard subset is not reported for this model."
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "score": 1.8,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-2b"
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "subtask": "AA all-pass",
+          "score": 1.4,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-2b"
         }
       ],
-      "gaps": [],
+      "gaps": [
+        "GDPval-AA: AA reports 714.47 on the Elo scale, while the card's GDPval-AA-V2 19.6 is a normalized score; the scales are not mixed, so the card value is kept and the AA Elo is not recorded.",
+        "AA cross-check 2026-12-04: AA's HLE-Diamond 3.8 is a subset figure (the card's HLE 8.9 is the full set), and AA publishes no AA-Briefcase, AA-Omniscience, MMMU-Pro, IFBench or LiveCodeBench v6 value for this model. AA's AA-LCR 59.33, GPQA 70.2, HLE 8.94, SciCode 26.27, τ³-bench Banking 20.8 and Terminal-Bench 2.1 8.61 agree with the card."
+      ],
       "conflicts": [
         {
           "benchmark": "LiveCodeBench Pro 25Q2",
@@ -3856,7 +3892,7 @@
           "resolution": "Duplicate benchmark entries in the record; kept the highest value (68.0) per the highest-reasoning-level policy. Kept entries: Easy; Medium."
         }
       ],
-      "retrieved_at": "2026-09-07T15:26:28Z"
+      "retrieved_at": "2026-12-04T09:00:00Z"
     },
     {
       "model_id": "nex-agi/Nex-N2.5-mini",
@@ -6938,61 +6974,90 @@
           "notes": "Tencent-internal WorkIndex benchmark (no other roster model reports it). Image question answering; strong on small text, thin lines, local targets."
         },
         {
+          "benchmark": "Terminal-Bench 4.1",
+          "subtask": "AA run",
+          "score": 17.17,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "notes": "AA reports 17.17 on Terminal-Bench 4.1 (identical to its 4.0 run); the card has no 4.1 figure."
+        },
+        {
           "benchmark": "AA-Briefcase 1.1",
-          "score": 1445,
+          "subtask": "overall",
+          "score": 1329,
           "metric": "points",
           "source": "artificial-analysis",
-          "source_url": "https://artificialanalysis.ai/models/tencent-hy4",
-          "notes": "AA Elo (briefcase, overall). AA's independent run."
+          "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "notes": "AA Elo 1328.83 (briefcase, overall). AA's independent run."
         },
         {
           "benchmark": "FrontierCode 2.0",
           "subtask": "AA FrontierCode-AA 2.0",
-          "score": 31.4,
+          "score": 20.0,
           "metric": "%",
           "source": "artificial-analysis",
-          "source_url": "https://artificialanalysis.ai/models/tencent-hy4",
-          "notes": "AA's independent run; the card has no FrontierCode figure."
+          "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "notes": "AA's independent run (19.955); the card has no FrontierCode figure."
         },
         {
           "benchmark": "Terminal-Bench Science 0.1",
-          "score": 12.9,
+          "score": 4.3,
           "metric": "%",
           "source": "artificial-analysis",
-          "source_url": "https://artificialanalysis.ai/models/tencent-hy4",
-          "notes": "AA row 'Terminal-Bench-Science 0.1'; AA's own run."
+          "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "notes": "AA row 'Terminal-Bench-Science 0.1' (4.286); AA's own run."
         },
         {
           "benchmark": "GDP.pdf",
           "subtask": "AA all-pass",
-          "score": 21.6,
+          "score": 17.8,
           "metric": "%",
           "source": "artificial-analysis",
-          "source_url": "https://artificialanalysis.ai/models/tencent-hy4"
+          "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash"
         },
         {
           "benchmark": "AA-Omniscience Index",
-          "score": 5.4,
+          "subtask": "v1.1",
+          "score": -24.67,
           "metric": "idx",
           "source": "artificial-analysis",
-          "source_url": "https://artificialanalysis.ai/models/tencent-hy4",
+          "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
           "notes": "AA v1.1 index; negative values are normal."
         },
         {
           "benchmark": "AA-Omniscience Accuracy",
           "subtask": "v1.1",
-          "score": 50.0,
+          "score": 35.2,
           "metric": "%",
           "source": "artificial-analysis",
-          "source_url": "https://artificialanalysis.ai/models/tencent-hy4"
+          "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash"
         },
         {
           "benchmark": "AA-Omniscience Non-Hallucination",
           "subtask": "v1.1",
-          "score": 10.9,
+          "score": 7.61,
           "metric": "%",
           "source": "artificial-analysis",
-          "source_url": "https://artificialanalysis.ai/models/tencent-hy4"
+          "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "notes": "AA hallucination rate 92.39%, so non-hallucination = 7.61%."
+        },
+        {
+          "benchmark": "CritPt",
+          "subtask": "v2, hard subset",
+          "score": 31.0,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "notes": "AA field critptAgenticHard (0.31)."
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "score": 61.0,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+          "notes": "AA's independent run (60.97), distinct from the card's AutomationBench v1.0.6 figure."
         }
       ],
       "gaps": [
@@ -7009,9 +7074,8 @@
         "AA-LCR",
         "MATH500",
         "MMLU-Pro",
-        "HLE (no tools): the card only reports the HLE-Full with-tools figure",
         "Base-model few-shot table exists on the card but belongs to Hy4 flash-base, not this instruct checkpoint",
-        "AA cross-check 2026-11-21: AA publishes no GPQA, MMLU-Pro, IFEval, AIME, SciCode, AA-LCR or τ³-bench value for this model."
+        "AA cross-check 2026-12-04: AA publishes no GPQA, MMLU-Pro, IFEval, AIME, SciCode, AA-LCR, τ³-bench, MLCR-AA or MMMU-Pro value for this model; AA's FrontierPhysics (4.58) has no roster column and is not recorded."
       ],
       "conflicts": [
         {
@@ -7022,11 +7086,11 @@
               "source": "huggingface-model-card (Claude Code harness)"
             },
             {
-              "score": 37.37,
+              "score": 17.17,
               "source": "artificial-analysis (Terminal-Bench 4.0)"
             }
           ],
-          "resolution": "The card reports 19.2 under a Claude Code harness; AA's own run scores 37.37. Harness choice moves this benchmark a lot, so the card value stays primary and both are logged."
+          "resolution": "The card reports 19.2 under a Claude Code harness; AA's own run scores 17.17. Harness choice moves this benchmark a lot, so the card value stays primary and both are logged. AA's separate 4.1 run (17.17) is a distinct version column."
         },
         {
           "benchmark": "HLE",
@@ -7036,14 +7100,14 @@
               "source": "huggingface-model-card (HLE-Full, with tools)"
             },
             {
-              "score": 32.7,
+              "score": 17.9,
               "source": "artificial-analysis (HLE-Diamond, no tools)"
             }
           ],
           "resolution": "Different settings rather than a contradiction: the card reports HLE-Full with tools, AA the no-tools Diamond subset. The card figure stays as the recorded HLE score."
         }
       ],
-      "retrieved_at": "2026-11-21T12:00:00Z"
+      "retrieved_at": "2026-12-04T09:00:00Z"
     },
     {
       "model_id": "OVHaiLLM/Olala-v1.0-mini-7A1B",
@@ -9326,6 +9390,615 @@
       ],
       "conflicts": [],
       "retrieved_at": "2026-11-27T12:45:00Z"
+    },
+    {
+      "model_id": "RecursiveSI/flint-v1.1",
+      "scores": [
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "score": 64.5,
+          "metric": "%",
+          "subtask": "Terminus 2, mean pass@1 over 5 attempts",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+          "notes": "Card states solutions obtained through web retrieval are counted as unsuccessful."
+        },
+        {
+          "benchmark": "SWE-bench Pro v2",
+          "score": 91.5,
+          "metric": "%",
+          "subtask": "mini-swe-agent, mean pass@1 over 5 attempts",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+          "notes": "v2 stays a separate column from the unversioned SWE-bench Pro column (same convention as Inkling-2-Mini). Comparability caveat: 91.5 sits far above Inkling-2-Mini's 77.9 on its 'Hard' v2 split, and the card does not state which v2 split it ran, so treat the row as vendor-claimed until independently reproduced."
+        },
+        {
+          "benchmark": "SWE-bench Verified",
+          "score": 76.6,
+          "metric": "%",
+          "subtask": "mini-swe-agent, mean pass@1 over 5 attempts",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1"
+        },
+        {
+          "benchmark": "MCP-Atlas",
+          "score": 66.8,
+          "metric": "%",
+          "subtask": "filtered 407/500 subset, pass@0.75",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+          "notes": "Card: filtered subset with broken tasks removed; not the full 500-task public set."
+        },
+        {
+          "benchmark": "WideSearch",
+          "score": 66.6,
+          "metric": "%",
+          "subtask": "Item F1",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+          "notes": "Metric is Item F1, not accuracy; the card gives no other WideSearch variant."
+        },
+        {
+          "benchmark": "IFEval",
+          "score": 96.2,
+          "metric": "%",
+          "subtask": "mean pass@1 over 5 attempts",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1"
+        }
+      ],
+      "gaps": [
+        "GPQA Diamond",
+        "HLE",
+        "MMLU-Pro",
+        "AA-LCR",
+        "SciCode",
+        "τ³-bench",
+        "AIME 2026",
+        "Terminal-Bench 2.0",
+        "AA cross-check 2026-12-02: no Artificial Analysis model page exists yet (artificialanalysis.ai/models/flint, flint-1-1, recursive-flint all 404), so no AA gap-fill is possible at add time.",
+        "Tool-calling generalization (91.0-93.5% solve rate, <=0.4% tool-call errors across six harnesses) and NVFP4 quantization robustness are internal harness numbers, not roster benchmarks; not recorded."
+      ],
+      "conflicts": [],
+      "retrieved_at": "2026-12-02T18:05:00Z"
+    },
+    {
+      "model_id": "openbmb/MiniCPM5-15B-A2.5B",
+      "scores": [
+        {
+          "benchmark": "MMLU-Pro",
+          "score": 83.5,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "MMLU-Redux",
+          "score": 92.5,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "HLE",
+          "subtask": "Diamond, AA-aligned",
+          "score": 8.0,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Card row 'AA-HLE-Diamond', marked * = official Artificial Analysis value. AA's live page now shows 8.2."
+        },
+        {
+          "benchmark": "GPQA Diamond",
+          "score": 84.4,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "RBench",
+          "score": 76.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "AIME 2025",
+          "score": 97.3,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "AIME 2026",
+          "score": 95.8,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "HMMT Feb 2026",
+          "score": 90.0,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "HMMT Nov 2026",
+          "score": 94.8,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "Apex",
+          "subtask": "2025 edition",
+          "score": 6.8,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Card row 'Apex 2025'."
+        },
+        {
+          "benchmark": "IMO AnswerBench",
+          "score": 88.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "IMO ProofBench",
+          "score": 64.1,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "LiveCodeBench Pro 25Q2",
+          "subtask": "Easy",
+          "score": 90.7,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Card rows 'LCB-Pro 25Q2 (Easy)' 90.7 and '(Medium)' 43.9; Easy recorded (the difficulty tier other roster entries use), Medium noted in gaps."
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "score": 82.1,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "SciCode",
+          "score": 43.5,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Card row 'SciCode (wbg)'."
+        },
+        {
+          "benchmark": "Multi-IF",
+          "score": 80.7,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "MultiChallenge",
+          "score": 53.5,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "IFBench",
+          "score": 64.3,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Card states the 0830 build."
+        },
+        {
+          "benchmark": "LongBench-v2",
+          "subtask": "128K",
+          "score": 51.1,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Card row 'LongBench v2 128K'."
+        },
+        {
+          "benchmark": "AA-LCR",
+          "subtask": "v1.1",
+          "score": 76.0,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Card row 'AA-LCR v1.1', an AA-aligned benchmark run internally."
+        },
+        {
+          "benchmark": "GraphWalks",
+          "subtask": "128K",
+          "score": 92.3,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Card row 'GraphWalks 128K'."
+        },
+        {
+          "benchmark": "BFCL v4",
+          "score": 65.1,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "AutomationBench",
+          "subtask": "v1.0.6",
+          "score": 26.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Card row 'AutomationBench (v1.0.6)'."
+        },
+        {
+          "benchmark": "τ³-bench",
+          "subtask": "4 domains, average",
+          "score": 73.03,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Mean of the card's four domain scores (Banking 27.6, Telecom 96.9, Airline 86.0, Retail 81.6; domain tasks use v1.0.1), matching the '4 domains, average' form other roster entries use. The individual domains are listed in gaps."
+        },
+        {
+          "benchmark": "NL2Repo-Bench",
+          "score": 27.3,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Runs on codex-0.142.1."
+        },
+        {
+          "benchmark": "SWE-bench Verified",
+          "score": 68.4,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Runs on mswe-2.4.6."
+        },
+        {
+          "benchmark": "SWE-bench Pro",
+          "subtask": "Verified",
+          "score": 52.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Card row 'SWE-Bench Pro Verified'; runs on mswe-2.4.6."
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "score": 50.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Card row 'Terminal-Bench v2.1'; runs on mswe-2.4.6."
+        },
+        {
+          "benchmark": "Claw-Gym",
+          "score": 73.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "QwenClaw",
+          "score": 52.0,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "notes": "Internal evaluation, think mode."
+        },
+        {
+          "benchmark": "AA-Briefcase 1.1",
+          "subtask": "overall",
+          "score": 792,
+          "metric": "points",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b",
+          "notes": "AA's official Elo, the unit the roster column uses. The card's 14.6 is an internally run AA-aligned score on a different scale and is not recorded."
+        },
+        {
+          "benchmark": "AA-Omniscience Accuracy",
+          "subtask": "v1.1",
+          "score": 22.87,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b"
+        },
+        {
+          "benchmark": "AA-Omniscience Non-Hallucination",
+          "subtask": "v1.1",
+          "score": 67.42,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b"
+        },
+        {
+          "benchmark": "AA-Omniscience Index",
+          "subtask": "v1.1",
+          "score": -2,
+          "metric": "idx",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b",
+          "notes": "AA article: 'on AA-Omniscience ... it scores -2, ahead of Qwen3.8 27B (-6)'."
+        },
+        {
+          "benchmark": "MLCR-AA",
+          "score": 6.11,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b",
+          "notes": "AA field mlcrOverall (0.0611); AA's medical long-context reasoning benchmark."
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "score": 28.1,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b"
+        },
+        {
+          "benchmark": "CritPt",
+          "subtask": "v2, hard subset",
+          "score": 1.5,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b"
+        },
+        {
+          "benchmark": "FrontierCode 2.0",
+          "subtask": "AA FrontierCode-AA 2.0",
+          "score": 2.8,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b"
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "subtask": "AA all-pass",
+          "score": 4.4,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "subtask": "AA run",
+          "score": 0.0,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b",
+          "notes": "AA reports 0.0 on Terminal-Bench 4.1 (and 0.0 on 4.0)."
+        },
+        {
+          "benchmark": "Terminal-Bench Science 0.1",
+          "score": 0.0,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b"
+        }
+      ],
+      "gaps": [
+        "GDPval-AA-V2: the card's 'GDPval-AA v2.1' 36.7 is an internal AA-aligned normalized score, not the point total the roster column uses; AA publishes no GDPval-AA figure for this model.",
+        "AA-Briefcase 1.1: the card's 14.6 is on a different scale than the roster's Elo column, so AA's official 792 Elo is recorded instead.",
+        "Card's 'Average' 64.4 is a cross-benchmark average, not a benchmark, and is not recorded.",
+        "LiveCodeBench Pro 25Q2 Medium tier: 43.9 (Easy 90.7 is the recorded entry, matching the tier other roster entries use).",
+        "τ³-bench per-domain scores are Banking 27.6, Telecom 96.9, Airline 86.0, Retail 81.6; the recorded 73.03 is their mean.",
+        "Card reports IMO 2026 self-eval 32 (gold cutoff 29) and CMO 2026 123/126 in prose only; there is no comparable roster column.",
+        "Card does not report IFEval, MMLU, AIME 2024, HumanEval+ or SWE-bench Multilingual; AA has no page values for them either."
+      ],
+      "conflicts": [
+        {
+          "benchmark": "HLE",
+          "values": [
+            {
+              "score": 8.0,
+              "source": "huggingface-model-card (AA-HLE-Diamond, marked as official AA value)"
+            },
+            {
+              "score": 8.2,
+              "source": "artificial-analysis (live model page, HLE-Diamond)"
+            }
+          ],
+          "resolution": "Kept the card's 8.0 as primary; AA's page has since moved to 8.2. Both are the Diamond subset, recorded as HLE with the subset in subtask."
+        }
+      ],
+      "retrieved_at": "2026-12-03T15:20:00Z"
+    },
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "scores": [
+        {
+          "benchmark": "DeepSWE 1.1",
+          "score": 61.8,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "notes": "Card benchmark figure."
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "score": 21.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "notes": "Card figure; footnote says the score is cited from Artificial Analysis (their 21.21 rounds to 21.2)."
+        },
+        {
+          "benchmark": "FrontierCode 2.0",
+          "score": 16.1,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "notes": "Card figure; footnote says the score is cited from Artificial Analysis (their 16.06 rounds to 16.1)."
+        },
+        {
+          "benchmark": "NL2Repo-Bench",
+          "score": 51.7,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "notes": "Card row 'NL2Repo'."
+        },
+        {
+          "benchmark": "APEX-Agents v1.1",
+          "score": 59.0,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "notes": "Card figure; footnote says the score is cited from the Mercor APEX-Agents leaderboard."
+        },
+        {
+          "benchmark": "AA-Briefcase 1.1",
+          "score": 1486,
+          "metric": "points",
+          "subtask": "overall",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "notes": "Card figure (Elo); footnote says the score is cited from Artificial Analysis (their 1485.79 rounds to 1486)."
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "score": 57.9,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "notes": "Card figure; footnote says the score is cited from Artificial Analysis (their 57.89 rounds to 57.9)."
+        },
+        {
+          "benchmark": "HealthBench Professional",
+          "score": 47.4,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "notes": "Card benchmark figure."
+        },
+        {
+          "benchmark": "GPQA Diamond",
+          "score": 86.9,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "notes": "Card row 'GPQA'."
+        },
+        {
+          "benchmark": "Chartography",
+          "score": 27.8,
+          "metric": "%",
+          "subtask": "original",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "notes": "Card row 'ChartoGraphy' with min_pixels 4096x32x32; original setting kept."
+        },
+        {
+          "benchmark": "VideoIndex",
+          "score": 52.9,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "notes": "Card benchmark figure."
+        },
+        {
+          "benchmark": "AA-Omniscience Index",
+          "score": 2.37,
+          "metric": "idx",
+          "subtask": "v1.1",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "notes": "AA model page field omniscience (2.3667). Negative values are normal."
+        },
+        {
+          "benchmark": "AA-Omniscience Accuracy",
+          "score": 18.93,
+          "metric": "%",
+          "subtask": "v1.1",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+        },
+        {
+          "benchmark": "AA-Omniscience Non-Hallucination",
+          "score": 79.56,
+          "metric": "%",
+          "subtask": "v1.1",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "notes": "AA hallucination rate 20.44%, so non-hallucination = 79.56%."
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "score": 15.6,
+          "metric": "%",
+          "subtask": "AA all-pass",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+        },
+        {
+          "benchmark": "Terminal-Bench Science 0.1",
+          "score": 5.24,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+        },
+        {
+          "benchmark": "HLE",
+          "score": 11.1,
+          "metric": "%",
+          "subtask": "Diamond, no tools",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "notes": "AA field hleDiamond (0.111); recorded as the HLE family with the subset in subtask."
+        },
+        {
+          "benchmark": "MMMU Pro",
+          "score": 76.3,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+        },
+        {
+          "benchmark": "CritPt",
+          "score": 13.5,
+          "metric": "%",
+          "subtask": "v2, hard subset",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+          "notes": "AA field critptAgenticHard (0.135)."
+        }
+      ],
+      "gaps": [
+        "Work360: the card reports 42.9 on Qwen's built-in professional-work benchmark, which has no comparable roster column and is not recorded.",
+        "The card's benchmark results are a single figure; no numeric table is published.",
+        "Card/AA report no MMLU-Pro, AIME 2025, AIME 2026, HMMT Feb 2026, SWE-bench Verified, SWE-bench Pro, IFEval, IFBench, SciCode, LiveCodeBench v6, AA-LCR, Terminal-Bench 2.1 or MATH500 value for this model.",
+        "AA publishes no GPQA Diamond, MMLU-Pro, AIME, SciCode, IFBench or AA-LCR number for this model; the card's own GPQA figure is recorded."
+      ],
+      "conflicts": [],
+      "retrieved_at": "2026-12-04T09:00:00Z"
     }
   ]
 }

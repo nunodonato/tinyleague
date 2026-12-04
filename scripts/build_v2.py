@@ -70,10 +70,10 @@ RULES = [
                  "graphwalks", "gdpval", "apex", "lifebench", "recreationbench",
                  "skillsbench", "pinchbench", "pagentbench", "profbench", "cve"]),
     ("Math", ["aime", "hmmt", "beyondaime", "imo", "math500", "mgsm", "gaokao", "critpt"]),
-    ("Multimodal", ["mmmu", "mathvision", "charxiv", "ocrbench", "omnidoc", "screenspot",
+    ("Multimodal", ["mmmu", "mathvision", "charxiv", "chartography", "ocrbench", "omnidoc", "screenspot",
                     "realworldqa", "babyvision", "erqa", "gdp.pdf", "zerobench",
                     "medxpertqa"]),
-    ("Long context", ["ruler", "mrcr", "longbench", "aa-lcr"]),
+    ("Long context", ["ruler", "mrcr", "longbench", "aa-lcr", "mlcr"]),
     ("Instruction", ["ifeval", "ifbench", "multi-if", "arena-hard"]),
     ("Knowledge", ["gpqa", "mmlu", "hle", "arc-agi", "bigbench", "supergpqa", "c-eval",
                    "cmmlu", "mmmlu", "aa-omniscience", "aa-briefcase", "multichallenge",
@@ -215,15 +215,20 @@ def heat_class(v, lo, hi):
 
 
 def filter_bar():
-    """Params / MoE / vision filter, shared by every page that lists models."""
+    """Params / MoE / vision filter, shared by every page that lists models.
+
+    The bar carries the `has-filter` class whenever anything is active (including
+    filters restored from localStorage), so a returning visitor cannot miss that
+    the page is showing a subset. See FILTER_JS.
+    """
     return """
 <div class="filters" id="filters">
-  <span class="flabel">Filter</span>
+  <span class="flabel" id="flabel">Filter</span>
   <label>min <input id="fmin" type="number" min="0" step="0.5" placeholder="1.5" aria-label="Minimum parameters (B)">B</label>
   <label>max <input id="fmax" type="number" min="0" step="0.5" placeholder="285" aria-label="Maximum parameters (B)">B</label>
   <label><input type="checkbox" id="fmoe"> MoE only</label>
   <label><input type="checkbox" id="fvis"> Vision only</label>
-  <button type="button" class="icon-btn" id="freset">Reset</button>
+  <button type="button" class="icon-btn" id="freset" title="Clear all filters">Reset</button>
   <span class="count" id="fcount"></span>
 </div>"""
 
@@ -261,14 +266,30 @@ NAV_JS = """
 
 FILTER_JS = """
 (function(){
+ var bar=document.getElementById('filters');
  var el={min:document.getElementById('fmin'),max:document.getElementById('fmax'),
    moe:document.getElementById('fmoe'),vis:document.getElementById('fvis'),
-   reset:document.getElementById('freset'),count:document.getElementById('fcount')};
+   reset:document.getElementById('freset'),count:document.getElementById('fcount'),
+   label:document.getElementById('flabel')};
  if(!el.min)return;
  var st={min:'',max:'',moe:false,vis:false};
  try{var s=JSON.parse(localStorage.getItem('tl-filters')||'{}');
      Object.assign(st,s);}catch(e){}
  el.min.value=st.min;el.max.value=st.max;el.moe.checked=!!st.moe;el.vis.checked=!!st.vis;
+ // A filter is "on" when a bound is actually typed, not merely when a field exists.
+ // This is what paints the bar amber after a revisit restores tl-filters.
+ function isOn(){
+   return String(el.min.value).trim()!==''||String(el.max.value).trim()!==''||
+     el.moe.checked||el.vis.checked;
+ }
+ function summary(){
+   var p=[];
+   if(String(el.min.value).trim()!=='')p.push('\\u2265'+el.min.value+'B');
+   if(String(el.max.value).trim()!=='')p.push('\\u2264'+el.max.value+'B');
+   if(el.moe.checked)p.push('MoE');
+   if(el.vis.checked)p.push('Vision');
+   return p.join(' \\u00b7 ');
+ }
  function apply(){
    var mn=parseFloat(el.min.value),mx=parseFloat(el.max.value),n=0;
    var rows=document.querySelectorAll('[data-params]');
@@ -281,9 +302,13 @@ FILTER_JS = """
      r.dataset.f=ok?'1':'0';
      if(ok)n++;
    }
+   var on=isOn(),why=summary();
+   if(bar){bar.classList.toggle('has-filter',on);
+     bar.title=on?'Filters are active: '+why+' \\u2014 Reset shows every model.':'';}
+   if(el.label){el.label.textContent=on?'Filtered':'Filter';}
    if(el.count){el.count.style.display=rows.length?'':'none';
-     if(rows.length)el.count.textContent=n+' of '+rows.length+' models';}
-   window.TL_FILTER={mn:mn,mx:mx,moe:el.moe.checked,vis:el.vis.checked};
+     if(rows.length)el.count.textContent='Showing '+n+' of '+rows.length+' models';}
+   window.TL_FILTER={mn:mn,mx:mx,moe:el.moe.checked,vis:el.vis.checked,on:on};
    try{localStorage.setItem('tl-filters',JSON.stringify({min:el.min.value,
      max:el.max.value,moe:el.moe.checked,vis:el.vis.checked}));}catch(e){}
    if(window.TL_APPLY)window.TL_APPLY();
@@ -585,7 +610,7 @@ from each model's <code>config.json</code>, not measured.</p>
      r.style.display=show?'':'none'; if(show)n++;
    }
    var c=document.getElementById('fcount');
-   if(c)c.textContent=n+' of '+tb.rows.length+' models';
+   if(c)c.textContent='Showing '+n+' of '+tb.rows.length+' models';
  }
  window.TL_APPLY=applyRows;
  q.addEventListener('input',applyRows);
@@ -800,11 +825,12 @@ two of them, highest score in each row highlighted.</p>
 <div class="cmp" style="margin-top:16px">
   <aside class="picker">
     <h3>Models</h3>
+    <div class="chips" id="chips" aria-label="Selected models"></div>
     <input class="search" id="q" type="search" placeholder="Filter…" aria-label="Filter models">
     <ul class="plist" id="plist">{picker}</ul>
     <div class="cmp-actions">
       <button class="icon-btn" id="none" type="button">Clear</button>
-      <span class="count" id="csel">3 selected</span>
+      <span class="count" id="csel">0 / 5 selected</span>
     </div>
   </aside>
   <div id="result"><div class="empty">Select at least two models.</div></div>
@@ -815,12 +841,28 @@ var DATA=%s;
 var BORDER=%s;
 (function(){
  var list=document.getElementById('plist'),res=document.getElementById('result'),
-     q=document.getElementById('q'),csel=document.getElementById('csel');
+     q=document.getElementById('q'),csel=document.getElementById('csel'),
+     chips=document.getElementById('chips');
  function selected(){return Array.prototype.filter.call(
    list.querySelectorAll('input'),function(i){return i.checked;}).map(function(i){return i.value;});}
+ function renderChips(sel){
+   chips.textContent='';
+   sel.forEach(function(id){
+     var b=document.createElement('button');
+     b.type='button';b.className='chip';b.dataset.id=id;
+     b.setAttribute('aria-label','Remove '+DATA[id].n);
+     var t=document.createElement('span');
+     t.className='chip-name';t.textContent=DATA[id].n;
+     var x=document.createElement('span');
+     x.className='chip-x';x.textContent='\\u00d7';x.setAttribute('aria-hidden','true');
+     b.appendChild(t);b.appendChild(x);
+     chips.appendChild(b);
+   });
+ }
  function render(){
    var sel=selected();
-   csel.textContent=sel.length+' selected';
+   csel.textContent=sel.length+' / 5 selected';
+   renderChips(sel);
    if(sel.length<2){res.innerHTML='<div class="empty">Select at least two models.</div>';return;}
    var all={};sel.forEach(function(id){Object.keys(DATA[id].s).forEach(function(b){all[b]=1;});});
    var rows=Object.keys(all).filter(function(b){
@@ -842,16 +884,23 @@ var BORDER=%s;
  list.addEventListener('change',function(e){
    var sel=selected();
    if(sel.length>5){e.target.checked=false;render();
-     alert('Compare shows up to five models — uncheck one first.');return;}
+     alert('Compare shows up to five models — remove one first.');return;}
+   render();});
+ chips.addEventListener('click',function(e){
+   var c=e.target.closest('.chip');
+   if(!c)return;
+   list.querySelectorAll('input').forEach(function(i){
+     if(i.value===c.dataset.id)i.checked=false;});
    render();});
  document.getElementById('none').addEventListener('click',function(){
    list.querySelectorAll('input').forEach(function(i){i.checked=false;});render();});
  window.TL_APPLY=function(){
    var v=q.value.toLowerCase();
    list.querySelectorAll('li').forEach(function(li){
+     /* filtering only hides rows: a pick stays checked while it is filtered
+        out, so several models can be added one search at a time. */
      var ok=li.dataset.f!=='0'&&(!v||li.textContent.toLowerCase().indexOf(v)>-1);
-     li.style.display=ok?'':'none';
-     if(!ok){var i=li.querySelector('input');if(i)i.checked=false;}});
+     li.style.display=ok?'':'none';});
    render();
  };
  q.addEventListener('input',window.TL_APPLY);

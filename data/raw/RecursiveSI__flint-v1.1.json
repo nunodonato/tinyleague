@@ -1,0 +1,71 @@
+{
+  "model_id": "RecursiveSI/flint-v1.1",
+  "scores": [
+    {
+      "benchmark": "Terminal-Bench 2.1",
+      "score": 64.5,
+      "metric": "%",
+      "subtask": "Terminus 2, mean pass@1 over 5 attempts",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+      "notes": "Card states solutions obtained through web retrieval are counted as unsuccessful."
+    },
+    {
+      "benchmark": "SWE-bench Pro v2",
+      "score": 91.5,
+      "metric": "%",
+      "subtask": "mini-swe-agent, mean pass@1 over 5 attempts",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+      "notes": "v2 stays a separate column from the unversioned SWE-bench Pro column (same convention as Inkling-2-Mini). Comparability caveat: 91.5 sits far above Inkling-2-Mini's 77.9 on its 'Hard' v2 split, and the card does not state which v2 split it ran, so treat the row as vendor-claimed until independently reproduced."
+    },
+    {
+      "benchmark": "SWE-bench Verified",
+      "score": 76.6,
+      "metric": "%",
+      "subtask": "mini-swe-agent, mean pass@1 over 5 attempts",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1"
+    },
+    {
+      "benchmark": "MCP-Atlas",
+      "score": 66.8,
+      "metric": "%",
+      "subtask": "filtered 407/500 subset, pass@0.75",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+      "notes": "Card: filtered subset with broken tasks removed; not the full 500-task public set."
+    },
+    {
+      "benchmark": "WideSearch",
+      "score": 66.6,
+      "metric": "%",
+      "subtask": "Item F1",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+      "notes": "Metric is Item F1, not accuracy; the card gives no other WideSearch variant."
+    },
+    {
+      "benchmark": "IFEval",
+      "score": 96.2,
+      "metric": "%",
+      "subtask": "mean pass@1 over 5 attempts",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1"
+    }
+  ],
+  "gaps": [
+    "GPQA Diamond",
+    "HLE",
+    "MMLU-Pro",
+    "AA-LCR",
+    "SciCode",
+    "τ³-bench",
+    "AIME 2026",
+    "Terminal-Bench 2.0",
+    "AA cross-check 2026-12-02: no Artificial Analysis model page exists yet (artificialanalysis.ai/models/flint, flint-1-1, recursive-flint all 404), so no AA gap-fill is possible at add time.",
+    "Tool-calling generalization (91.0-93.5% solve rate, <=0.4% tool-call errors across six harnesses) and NVFP4 quantization robustness are internal harness numbers, not roster benchmarks; not recorded."
+  ],
+  "conflicts": [],
+  "retrieved_at": "2026-12-02T18:05:00Z"
+}
