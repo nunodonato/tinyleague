@@ -1,7 +1,15 @@
 [
   {
+    "date": "10 Dec 2026",
+    "text": "Added Zyphra/ZAYA1.5-8B-Diffusion (self-speculative diffusion MoE, 1.3B active)."
+  },
+  {
+    "date": "9 Dec 2026",
+    "text": "Added Nanbeige4.3-3B (4.2B dense, looped, agentic)."
+  },
+  {
     "date": "4 Dec 2026",
-    "text": "Added Qwen4-35B-A3B (57B MoE, 3B active, vision); refreshed AA scores for Hy4-flash, MiniCPM5-2B and MiniCPM5-15B; active filters now highlighted in the filter bar; compare picker keeps selections while filtering."
+    "text": "Added Qwen4-35B-A3B (57B MoE, 3B active, vision); refreshed AA scores for Hy4-flash, MiniCPM5-2B and MiniCPM5-15B; active filters now highlighted in the filter bar; compare picker keeps selections while filtering; new Compare Radar view."
   },
   {
     "date": "3 Dec 2026",

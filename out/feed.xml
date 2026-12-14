@@ -5,15 +5,29 @@
   <link>https://tinyleague.org/</link>
   <description>New models, benchmarks and updates: benchmark scores for recent small open-weight models.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
   <atom:link href="https://tinyleague.org/feed.xml" rel="self" type="application/rss+xml"/>
   <ttl>1440</ttl>
   <item>
-    <title>Added Qwen4-35B-A3B (57B MoE, 3B active, vision); refreshed AA scores for Hy4-flash, MiniCPM5-2B and MiniCPM5-15B; active filters now highlighted in the filter bar; compare picker keeps selections while filtering.</title>
+    <title>Added Zyphra/ZAYA1.5-8B-Diffusion (self-speculative diffusion MoE, 1.3B active).</title>
+    <link>https://tinyleague.org/#changes</link>
+    <guid isPermaLink="false">tinyleague:2026-12-10</guid>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Added Zyphra/ZAYA1.5-8B-Diffusion (self-speculative diffusion MoE, 1.3B active).</description>
+  </item>
+  <item>
+    <title>Added Nanbeige4.3-3B (4.2B dense, looped, agentic).</title>
+    <link>https://tinyleague.org/#changes</link>
+    <guid isPermaLink="false">tinyleague:2026-12-09</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Added Nanbeige4.3-3B (4.2B dense, looped, agentic).</description>
+  </item>
+  <item>
+    <title>Added Qwen4-35B-A3B (57B MoE, 3B active, vision); refreshed AA scores for Hy4-flash, MiniCPM5-2B and MiniCPM5-15B; active filters now highlighted in the filter bar; compare picker keeps selections while filtering; new Compare Radar view.</title>
     <link>https://tinyleague.org/#changes</link>
     <guid isPermaLink="false">tinyleague:2026-12-04</guid>
     <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-    <description>Added Qwen4-35B-A3B (57B MoE, 3B active, vision); refreshed AA scores for Hy4-flash, MiniCPM5-2B and MiniCPM5-15B; active filters now highlighted in the filter bar; compare picker keeps selections while filtering.</description>
+    <description>Added Qwen4-35B-A3B (57B MoE, 3B active, vision); refreshed AA scores for Hy4-flash, MiniCPM5-2B and MiniCPM5-15B; active filters now highlighted in the filter bar; compare picker keeps selections while filtering; new Compare Radar view.</description>
   </item>
   <item>
     <title>Added MiniCPM5-15B-A2.5B (15B on-device MoE, 2.5B active).</title>

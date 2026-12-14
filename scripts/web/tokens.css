@@ -52,6 +52,13 @@
   --chart-tick-strong: #344054;
   --chart-label: #475467;
   --chart-halo: rgba(255, 255, 255, .92);
+  /* categorical series (radar / multi-model charts); 5 models max on purpose.
+     Chosen by CIEDE2000 separation in both themes (min ΔE ≈ 25), not by eye. */
+  --series-1: #be185d;
+  --series-2: #0f766e;
+  --series-3: #1d4ed8;
+  --series-4: #4d7c0f;
+  --series-5: #c2410c;
   --glow-good: 2, 122, 72;
   --glow-warn: 180, 35, 24;
   --tooltip-bg: #101828;
@@ -112,6 +119,11 @@
   --chart-tick-strong: #c6ccda;
   --chart-label: #c6ccda;
   --chart-halo: rgba(11, 14, 19, .9);
+  --series-1: #f9a8d4;
+  --series-2: #5eead4;
+  --series-3: #60a5fa;
+  --series-4: #bef264;
+  --series-5: #fdba74;
   --glow-good: 52, 211, 153;
   --glow-warn: 248, 113, 113;
   --tooltip-bg: #242d3b;

@@ -154,6 +154,10 @@ CANON_BENCH = {
     "DeepSearch QA": "DeepSearchQA",
     "DeepSearch-QA": "DeepSearchQA",
     "DSQA": "DeepSearchQA",
+    # Enterprise/agentic suites: cards hyphenate these inconsistently.
+    "EnterpriseOpsGym": "EnterpriseOps-Gym",
+    "JobBench Easy": "JobBench-easy",
+    "Workspace-Bench Lite": "WorkspaceBench Lite",
 }
 
 

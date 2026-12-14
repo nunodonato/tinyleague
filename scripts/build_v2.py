@@ -68,7 +68,8 @@ RULES = [
                  "enterpriseops", "jobbench", "pagents", "vitabench", "agents' last",
                  "browsecomp", "deepresearch", "widesearch", "deepsearch", "gaia",
                  "graphwalks", "gdpval", "apex", "lifebench", "recreationbench",
-                 "skillsbench", "pinchbench", "pagentbench", "profbench", "cve"]),
+                 "skillsbench", "pinchbench", "pagentbench", "profbench", "cve",
+                 "workbuddy", "workspacebench"]),
     ("Math", ["aime", "hmmt", "beyondaime", "imo", "math500", "mgsm", "gaokao", "critpt"]),
     ("Multimodal", ["mmmu", "mathvision", "charxiv", "chartography", "ocrbench", "omnidoc", "screenspot",
                     "realworldqa", "babyvision", "erqa", "gdp.pdf", "zerobench",
@@ -351,7 +352,9 @@ NAV = [("home", "Home", "index.html"), ("models", "Models", "models.html"),
        ("scores", "Scores", [("table", "Matrix", "matrix.html"),
                              ("scatter", "Scatter", "scatter.html")]),
        ("bench", "Benchmarks", "benchmarks.html"),
-       ("compare", "Compare", "compare.html"), ("about", "About", "about.html")]
+       ("compare", "Compare", [("matrix", "Matrix", "compare.html"),
+                               ("radar", "Radar", "radar.html")]),
+       ("about", "About", "about.html")]
 
 CARET = ('<svg class="caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">'
          '<path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" '
@@ -397,10 +400,14 @@ DISCORD_MARK = ('<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="tr
                 '<path fill="currentColor" d="%s"/></svg>' % gh.DISCORD_LOGO)
 
 
-def views_html(cur):
-    """Segmented switch between the score views (tabs on the pages themselves)."""
-    items = [("table", "Matrix", "matrix.html"), ("scatter", "Scatter", "scatter.html")]
-    return '<nav class="views" aria-label="Score view">' + "".join(
+SCORE_VIEWS = [("table", "Matrix", "matrix.html"), ("scatter", "Scatter", "scatter.html")]
+COMPARE_VIEWS = [("matrix", "Matrix", "compare.html"), ("radar", "Radar", "radar.html")]
+
+
+def views_html(cur, items=None, label="Score view"):
+    """Segmented switch between sibling views (tabs on the pages themselves)."""
+    items = items or SCORE_VIEWS
+    return '<nav class="views" aria-label="%s">' % esc(label) + "".join(
         '<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if k == cur else "", l)
         for k, l, h in items) + "</nav>"
 
@@ -534,7 +541,8 @@ that fit your hardware.</p>
   <a class="card" href="compare.html">
     <span class="kicker">Compare</span>
     <h3>Side by side</h3>
-    <p>Pick up to five models and compare them on the benchmarks they all report.</p>
+    <p>Pick two to five models: a table of the benchmarks they share, or a radar chart
+    shaped by where each one ranks.</p>
     <p class="arrow">Start a comparison →</p>
   </a>
 </div>
@@ -796,6 +804,94 @@ window.TL_APPLY();
                   desc=f"{bench} scores across small open-weight models.", path=f"benchmarks/{BENCH_SLUG[bench]}.html")
 
 
+def model_picker_html(share=False):
+    """The model picker shared by the two Compare views (Matrix and Radar)."""
+    items = "".join(
+        f'<li data-params="{m.get("param_count_b") or 0}"'
+        f' data-moe="{1 if mtype(m) == "moe" else 0}"'
+        f' data-vision="{1 if m.get("supports_vision") else 0}">'
+        f'<label><input type="checkbox" value="{esc(m["model_id"])}"'
+        f'{" checked" if i < 3 else ""}> <span class="pl-name">{esc(model_name(m))}</span>'
+        + ('<span class="pl-share" data-share></span>' if share else "")
+        + "</label></li>"
+        for i, m in enumerate(MODELS)
+    )
+    return f"""
+  <aside class="picker">
+    <h3>Models</h3>
+    <div class="chips" id="chips" aria-label="Selected models"></div>
+    <input class="search" id="q" type="search" placeholder="Filter…" aria-label="Filter models">
+    <ul class="plist" id="plist">{items}</ul>
+    <div class="cmp-actions">
+      <button class="icon-btn" id="none" type="button">Clear</button>
+      <span class="count" id="csel">0 / 5 selected</span>
+    </div>
+  </aside>"""
+
+
+PICKER_JS = """
+/* Shared model picker: chips, the five-model cap, and one selection carried
+   between the Compare views (localStorage 'tl-compare'). */
+function makePicker(names, storeKey){
+  var list=document.getElementById('plist'),chips=document.getElementById('chips'),
+      q=document.getElementById('q'),csel=document.getElementById('csel'),
+      none=document.getElementById('none');
+  if(!list)return null;
+  var subs=[];
+  function inputs(){return list.querySelectorAll('input');}
+  function selected(){return Array.prototype.filter.call(inputs(),function(i){return i.checked;})
+    .map(function(i){return i.value;});}
+  function renderChips(sel){
+    chips.textContent='';
+    sel.forEach(function(id){
+      var b=document.createElement('button');
+      b.type='button';b.className='chip';b.dataset.id=id;
+      b.setAttribute('aria-label','Remove '+names(id));
+      var t=document.createElement('span');t.className='chip-name';t.textContent=names(id);
+      var x=document.createElement('span');x.className='chip-x';x.textContent='\\u00d7';
+      x.setAttribute('aria-hidden','true');
+      b.appendChild(t);b.appendChild(x);chips.appendChild(b);
+    });
+  }
+  function notify(){
+    var sel=selected();
+    csel.textContent=sel.length+' / 5 selected';
+    renderChips(sel);
+    try{localStorage.setItem(storeKey,JSON.stringify(sel));}catch(e){}
+    for(var i=0;i<subs.length;i++)subs[i](sel);
+  }
+  list.addEventListener('change',function(e){
+    if(selected().length>5){e.target.checked=false;notify();
+      alert('Compare shows up to five models \\u2014 remove one first.');return;}
+    notify();
+  });
+  chips.addEventListener('click',function(e){
+    var c=e.target.closest('.chip');if(!c)return;
+    Array.prototype.forEach.call(inputs(),function(i){if(i.value===c.dataset.id)i.checked=false;});
+    notify();
+  });
+  none.addEventListener('click',function(){
+    Array.prototype.forEach.call(inputs(),function(i){i.checked=false;});notify();});
+  function filter(){
+    var v=(q.value||'').trim().toLowerCase();
+    Array.prototype.forEach.call(list.querySelectorAll('li'),function(li){
+      var ok=li.dataset.f!=='0'&&(!v||li.textContent.toLowerCase().indexOf(v)>-1);
+      li.style.display=ok?'':'none';});
+  }
+  q.addEventListener('input',filter);
+  try{
+    var st=JSON.parse(localStorage.getItem(storeKey)||'null');
+    if(st&&st.length!==undefined){
+      var keep={};st.forEach(function(id){keep[id]=1;});
+      Array.prototype.forEach.call(inputs(),function(i){i.checked=!!keep[i.value];});
+    }
+  }catch(e){}
+  return {selected:selected,notify:notify,filter:filter,
+          on:function(f){subs.push(f);}};
+}
+"""
+
+
 def page_compare():
     payload = {}
     for m in MODELS:
@@ -809,60 +905,25 @@ def page_compare():
         }
     data = json.dumps(payload, separators=(",", ":"))
     border = {b: DOMAIN_ORDER.index(DOMAIN_OF[b]) for b in BENCHES}
-    picker = "".join(
-        f'<li data-params="{m.get("param_count_b") or 0}"'
-        f' data-moe="{1 if mtype(m) == "moe" else 0}"'
-        f' data-vision="{1 if m.get("supports_vision") else 0}">'
-        f'<label><input type="checkbox" value="{esc(m["model_id"])}"'
-        f'{" checked" if i < 3 else ""}> {esc(model_name(m))}</label></li>'
-        for i, m in enumerate(MODELS)
-    )
     body = f"""
 <h1>Compare models</h1>
+{views_html("matrix", COMPARE_VIEWS, "Compare view")}
 <p class="lede">Pick up to five models. The table shows every benchmark reported by at least
 two of them, highest score in each row highlighted.</p>
 {filter_bar()}
 <div class="cmp" style="margin-top:16px">
-  <aside class="picker">
-    <h3>Models</h3>
-    <div class="chips" id="chips" aria-label="Selected models"></div>
-    <input class="search" id="q" type="search" placeholder="Filter…" aria-label="Filter models">
-    <ul class="plist" id="plist">{picker}</ul>
-    <div class="cmp-actions">
-      <button class="icon-btn" id="none" type="button">Clear</button>
-      <span class="count" id="csel">0 / 5 selected</span>
-    </div>
-  </aside>
+  {model_picker_html()}
   <div id="result"><div class="empty">Select at least two models.</div></div>
 </div>
 """
-    js = """
+    js = PICKER_JS + """
 var DATA=%s;
 var BORDER=%s;
 (function(){
- var list=document.getElementById('plist'),res=document.getElementById('result'),
-     q=document.getElementById('q'),csel=document.getElementById('csel'),
-     chips=document.getElementById('chips');
- function selected(){return Array.prototype.filter.call(
-   list.querySelectorAll('input'),function(i){return i.checked;}).map(function(i){return i.value;});}
- function renderChips(sel){
-   chips.textContent='';
-   sel.forEach(function(id){
-     var b=document.createElement('button');
-     b.type='button';b.className='chip';b.dataset.id=id;
-     b.setAttribute('aria-label','Remove '+DATA[id].n);
-     var t=document.createElement('span');
-     t.className='chip-name';t.textContent=DATA[id].n;
-     var x=document.createElement('span');
-     x.className='chip-x';x.textContent='\\u00d7';x.setAttribute('aria-hidden','true');
-     b.appendChild(t);b.appendChild(x);
-     chips.appendChild(b);
-   });
- }
+ var res=document.getElementById('result');
+ var PICK=makePicker(function(id){return DATA[id].n;},'tl-compare');
  function render(){
-   var sel=selected();
-   csel.textContent=sel.length+' / 5 selected';
-   renderChips(sel);
+   var sel=PICK.selected();
    if(sel.length<2){res.innerHTML='<div class="empty">Select at least two models.</div>';return;}
    var all={};sel.forEach(function(id){Object.keys(DATA[id].s).forEach(function(b){all[b]=1;});});
    var rows=Object.keys(all).filter(function(b){
@@ -875,40 +936,498 @@ var BORDER=%s;
      var vals=sel.map(function(id){return b in DATA[id].s?DATA[id].s[b]:null;});
      var best=Math.max.apply(null,vals.filter(function(v){return v!==null;}));
      return '<tr><td class="name">'+b+'</td>'+vals.map(function(v){
-       if(v===null)return '<td class="num muted">—</td>';
+       if(v===null)return '<td class="num muted">\u2014</td>';
        return '<td class="num'+(v===best?' best':'')+'">'+v+'</td>';}).join('')+'</tr>';}).join('');
    res.innerHTML='<div class="tbl-wrap"><table class="tbl"><thead>'+head+'</thead><tbody>'+body+
      '</tbody></table></div><p class="small muted" style="margin-top:12px">'+rows.length+
-     ' shared benchmarks · highlighted = best in row</p>';
+     ' shared benchmarks \u00b7 highlighted = best in row</p>';
  }
- list.addEventListener('change',function(e){
-   var sel=selected();
-   if(sel.length>5){e.target.checked=false;render();
-     alert('Compare shows up to five models — remove one first.');return;}
-   render();});
- chips.addEventListener('click',function(e){
-   var c=e.target.closest('.chip');
-   if(!c)return;
-   list.querySelectorAll('input').forEach(function(i){
-     if(i.value===c.dataset.id)i.checked=false;});
-   render();});
- document.getElementById('none').addEventListener('click',function(){
-   list.querySelectorAll('input').forEach(function(i){i.checked=false;});render();});
- window.TL_APPLY=function(){
-   var v=q.value.toLowerCase();
-   list.querySelectorAll('li').forEach(function(li){
-     /* filtering only hides rows: a pick stays checked while it is filtered
-        out, so several models can be added one search at a time. */
-     var ok=li.dataset.f!=='0'&&(!v||li.textContent.toLowerCase().indexOf(v)>-1);
-     li.style.display=ok?'':'none';});
-   render();
- };
- q.addEventListener('input',window.TL_APPLY);
- window.TL_APPLY();
+ window.TL_APPLY=function(){PICK.filter();render();};
+ PICK.on(render);
+ PICK.notify();
 })();
 """ % (data, json.dumps(border))
-    return layout("Compare — Tiny League", body, "compare", script=js,
+    return layout("Compare — Tiny League", body, "matrix", script=js,
                   desc="Compare small open-weight models side by side.", path="compare.html")
+
+
+def radar_payload():
+    models = []
+    for m in MODELS:
+        mid = m["model_id"]
+        models.append({
+            "id": mid,
+            "n": model_name(m),
+            "u": m.get("hf_url") or "",
+            "p": m.get("param_count_b"),
+            "moe": 1 if mtype(m) == "moe" else 0,
+            "v": 1 if m.get("supports_vision") else 0,
+            "s": {b: v["score"] for b, v in SCORES.get(mid, {}).items()},
+        })
+    benches = [{"b": b, "d": DOMAIN_OF[b], "c": COV[b]}
+               for b in sorted(BENCHES, key=lambda b: (DOMAIN_ORDER.index(DOMAIN_OF[b]), b))]
+    domains = [{"d": d, "id": "dom-" + slug(d)} for d in DOMAIN_ORDER if BY_DOMAIN.get(d)]
+    return {"models": models, "benches": benches, "domains": domains}
+
+
+def page_radar():
+    payload = radar_payload()
+    body = f"""
+<h1>Compare models</h1>
+{views_html("radar", COMPARE_VIEWS, "Compare view")}
+<p class="lede">Two to five models, three to six benchmarks, one shape. Each axis is a
+benchmark, and the radius is where the model sits among all tracked models that report it
+(100 = leader), so scores on different scales share one chart. A dashed edge bridges a
+benchmark a model skips; longer gaps stay open — nothing is estimated.</p>
+{filter_bar()}
+<div class="cmp" style="margin-top:16px">
+  {model_picker_html(share=True)}
+  <section>
+    <div class="sc-tabs" id="rd-tabs" role="tablist" aria-label="Benchmark preset"></div>
+    <div class="rd-pick" id="rd-pick" hidden>
+      <div class="rd-pick-top">
+        <input class="search" id="rd-pick-q" type="search" placeholder="Filter benchmarks…" aria-label="Filter benchmarks">
+        <select class="select" id="rd-pick-dom" aria-label="Benchmark domain"></select>
+        <span class="count" id="rd-pick-count"></span>
+      </div>
+      <div class="rd-pick-list" id="rd-pick-list"></div>
+    </div>
+    <div class="rd-legend" id="rd-legend"></div>
+    <div class="rd-wrap" id="rd-wrap"><div class="sc-tip" id="rd-tip"></div><div id="rd-box"></div></div>
+    <p class="sc-note" id="rd-note"></p>
+    <ul class="rd-axes" id="rd-axes"></ul>
+    <div class="sc-foot" id="rd-foot">
+      <span class="count" id="rd-count"></span>
+      <button type="button" id="rd-table-btn" aria-expanded="false" aria-controls="rd-table">Show as table</button>
+    </div>
+    <div id="rd-table" hidden></div>
+  </section>
+</div>
+"""
+    js = PICKER_JS + RADAR_JS.replace("__RD__", json.dumps(payload, ensure_ascii=False))
+    return layout("Compare — Radar — Tiny League", body, "radar", script=js,
+                  desc="Radar comparison of two to five small open-weight models across "
+                       "three to six benchmarks.", path="radar.html")
+
+
+RADAR_JS = """
+var RD=__RD__;
+(function(){
+ var box=document.getElementById('rd-box'),tip=document.getElementById('rd-tip'),
+     note=document.getElementById('rd-note'),axesEl=document.getElementById('rd-axes'),
+     cnt=document.getElementById('rd-count'),tbl=document.getElementById('rd-table'),
+     tblBtn=document.getElementById('rd-table-btn'),legend=document.getElementById('rd-legend'),
+     tabs=document.getElementById('rd-tabs'),pickPanel=document.getElementById('rd-pick'),
+     pickList=document.getElementById('rd-pick-list'),pickQ=document.getElementById('rd-pick-q'),
+     pickDom=document.getElementById('rd-pick-dom'),
+     pickCnt=document.getElementById('rd-pick-count'),wrap=document.getElementById('rd-wrap'),
+     foot=document.getElementById('rd-foot');
+ if(!box)return;
+ var NAMES={},MODEL={},BYBENCH={},SORTED={},DOMNAME={},DOMORDER={};
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){
+   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function isNum(v){return typeof v==='number'&&isFinite(v);}
+ function r1(v){return Math.round(v*10)/10;}
+ function num(v){return Math.abs(v)>=100?String(Math.round(v)):String(r1(v));}
+ RD.models.forEach(function(m){NAMES[m.id]=m.n;MODEL[m.id]=m;
+   for(var b in m.s){if(!isNum(m.s[b]))continue;
+     (BYBENCH[b]=BYBENCH[b]||[]).push({id:m.id,v:m.s[b]});}});
+ Object.keys(BYBENCH).forEach(function(b){
+   SORTED[b]=BYBENCH[b].map(function(x){return x.v;}).sort(function(a,b){return a-b;});});
+ RD.domains.forEach(function(o,i){DOMNAME[o.id]=o.d;DOMORDER[o.d]=i;});
+ var preset='balanced',customOrder=null,shown=[];
+ var PICK=makePicker(function(id){return NAMES[id];},'tl-compare');
+
+ function scoreOf(id,b){var s=MODEL[id].s;return (b in s&&isNum(s[b]))?s[b]:null;}
+ /* Percentile rank within the roster, rescaled so the leader is 100 and the last
+    tracked model is 0. Ties share their midrank, so equal scores stay equal. */
+ function pct(b,v){
+   var a=SORTED[b]||[],n=a.length;
+   if(n<2)return 50;
+   var lo=0,hi=n,mid;
+   while(lo<hi){mid=(lo+hi)>>1;if(a[mid]<v)lo=mid+1;else hi=mid;}
+   var lt=lo,eq=0;
+   while(lo<n&&a[lo]===v){eq++;lo++;}
+   return 100*(lt+(eq-1)/2)/(n-1);
+ }
+ function rankOf(b,v){var a=SORTED[b]||[],i=0;
+   while(i<a.length&&a[i]>v)i++;return i+1;}
+
+ /* Candidate axes: reported by at least two of the picked models. The weight
+    prefers axes every picked model reports, then widely tracked benchmarks, then
+    the ones that actually separate these models (a tie is a dead spoke). */
+ function candidates(sel){
+   var inSel={},out=[];
+   sel.forEach(function(id){inSel[id]=1;});
+   RD.benches.forEach(function(o){
+     var row=BYBENCH[o.b]||[],vals=[],i;
+     for(i=0;i<row.length;i++)if(inSel[row[i].id])vals.push(pct(o.b,row[i].v));
+     if(vals.length<2)return;
+     var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),
+         spread=hi-lo,cov=vals.length,
+         w=4*(cov/sel.length)+2*(o.c/RD.models.length)+(spread/100);
+     out.push({b:o.b,d:o.d,cov:cov,spread:spread,roster:o.c,w:w});
+   });
+   out.sort(function(a,b){return (b.w-a.w)||a.b.localeCompare(b.b);});
+   return out;
+ }
+ function byDomain(a,b){
+   var da=DOMORDER[a.d],db=DOMORDER[b.d];
+   return da===db?a.b.localeCompare(b.b):da-db;
+ }
+ /* Greedy: first one axis per domain, then fill the remaining slots. */
+ function pick(cand,domId,limit){
+   var pool=cand.filter(function(c){return !domId||c.d===domId;}),
+       chosen=[],used={},i,pass,c;
+   for(pass=0;pass<2&&chosen.length<limit;pass++){
+     for(i=0;i<pool.length&&chosen.length<limit;i++){
+       c=pool[i];
+       if(chosen.indexOf(c)>-1)continue;
+       if(pass===0&&used[c.d])continue;
+       used[c.d]=1;chosen.push(c);
+     }
+   }
+   return chosen;
+ }
+
+ function buildTabs(cand){
+   var avail={},html=[],i;
+   cand.forEach(function(c){avail[c.d]=(avail[c.d]||0)+1;});
+   html.push('<button type="button" role="tab" data-mode="balanced">Balanced</button>');
+   RD.domains.forEach(function(o){
+     if((avail[o.d]||0)<3)return;
+     html.push('<button type="button" role="tab" data-mode="'+esc(o.id)+'">'+
+       esc(o.d)+'</button>');
+   });
+   html.push('<button type="button" role="tab" data-mode="custom">Custom</button>');
+   tabs.innerHTML=html.join('');
+   if(preset!=='balanced'&&preset!=='custom'&&(avail[DOMNAME[preset]]||0)<3)preset='balanced';
+   [].forEach.call(tabs.querySelectorAll('button'),function(b){
+     b.setAttribute('aria-selected',b.getAttribute('data-mode')===preset?'true':'false');
+     b.addEventListener('click',function(){setPreset(b.getAttribute('data-mode'));});
+   });
+ }
+ function setPreset(id){
+   if(id===preset)return;
+   if(id==='custom'&&!customOrder)customOrder=shown.slice();
+   preset=id;
+   try{if(history.replaceState)history.replaceState(null,'','#'+id);}catch(e){}
+   hideTip();
+   render();
+ }
+
+ function buildPickList(){
+   var html=[],cur=null;
+   pickDom.innerHTML='<option value="">All domains</option>'+RD.domains.map(function(o){
+     return '<option value="'+esc(o.d)+'">'+esc(o.d)+'</option>';}).join('');
+   RD.benches.forEach(function(o){
+     if(o.d!==cur){cur=o.d;html.push('<h4 data-dom="'+esc(cur)+'">'+esc(cur)+'</h4>');}
+     html.push('<label data-b="'+esc(o.b)+'" data-dom="'+esc(o.d)+'">'+
+       '<input type="checkbox" value="'+esc(o.b)+'"> '+
+       '<span class="nm">'+esc(o.b)+'</span><span class="cov"></span></label>');
+   });
+   pickList.innerHTML=html.join('');
+   pickList.addEventListener('change',function(e){
+     var inp=e.target;
+     if(inp.type!=='checkbox')return;
+     if(pickList.querySelectorAll('input:checked').length>6){
+       inp.checked=false;
+       alert('A radar shows at most six benchmarks \\u2014 remove one first.');return;
+     }
+     customOrder=Array.prototype.filter.call(pickList.querySelectorAll('input'),
+       function(i){return i.checked;}).map(function(i){return i.value;});
+     render();
+   });
+   function filterPick(){
+     var v=(pickQ.value||'').trim().toLowerCase(),d=pickDom.value,shown={};
+     [].forEach.call(pickList.querySelectorAll('label'),function(l){
+       var ok=(!d||l.getAttribute('data-dom')===d)&&
+         (!v||l.textContent.toLowerCase().indexOf(v)>-1);
+       l.style.display=ok?'':'none';
+       if(ok)shown[l.getAttribute('data-dom')]=1;
+     });
+     [].forEach.call(pickList.querySelectorAll('h4'),function(h){
+       h.style.display=shown[h.getAttribute('data-dom')]?'':'none';});
+   }
+   pickQ.addEventListener('input',filterPick);
+   pickDom.addEventListener('change',filterPick);
+ }
+
+ /* Colour is backed up by a distinct marker per series, so two similar hues or
+    a colour-vision deficiency never leave a line unidentified. */
+ function markerShape(si,x,y){
+   var k=si%5,X=r1(x),Y=r1(y);
+   if(k===0)return '<circle class="mk" cx="'+X+'" cy="'+Y+'" r="3.8"/>';
+   if(k===1)return '<rect class="mk" x="'+r1(x-3.4)+'" y="'+r1(y-3.4)+'" width="6.8" '+
+     'height="6.8" rx="1.2"/>';
+   if(k===2)return '<polygon class="mk" points="'+X+','+r1(y-4.4)+' '+r1(x+4.2)+','+
+     r1(y+3)+' '+r1(x-4.2)+','+r1(y+3)+'"/>';
+   if(k===3)return '<polygon class="mk" points="'+X+','+r1(y-4.6)+' '+r1(x+4.6)+','+Y+' '+
+     X+','+r1(y+4.6)+' '+r1(x-4.6)+','+Y+'"/>';
+   return '<path class="mk plus" d="M'+r1(x-4)+' '+Y+'h8M'+X+' '+r1(y-4)+'v8"/>';
+ }
+ function markerSvg(i){
+   var k=i%5,s;
+   if(k===0)s='<circle cx="5.5" cy="5.5" r="4"/>';
+   else if(k===1)s='<rect x="1.6" y="1.6" width="7.8" height="7.8" rx="1.3"/>';
+   else if(k===2)s='<polygon points="5.5,.7 10.4,9.6 .6,9.6"/>';
+   else if(k===3)s='<polygon points="5.5,.6 10.4,5.5 5.5,10.4 .6,5.5"/>';
+   else s='<path d="M1.5 5.5h8M5.5 1.5v8" fill="none" stroke="currentColor" '+
+     'stroke-width="2" stroke-linecap="round"/>';
+   return '<svg class="mk-ico" viewBox="0 0 11 11" aria-hidden="true">'+s+'</svg>';
+ }
+
+ function renderLegend(sel,axes){
+   legend.innerHTML=sel.map(function(id,i){
+     var has=axes.some(function(a){return scoreOf(id,a.b)!==null;});
+     return '<span class="rd-key r'+(i+1)+(has?'':' off')+'" data-i="'+i+'">'+markerSvg(i)+
+       '<b>'+esc(NAMES[id])+'</b>'+
+       (has?'':'<span class="nd">no data</span>')+'</span>';
+   }).join('');
+   [].forEach.call(legend.querySelectorAll('.rd-key'),function(k){
+     k.addEventListener('pointerenter',function(){dimSeries(+k.getAttribute('data-i'));});
+     k.addEventListener('pointerleave',function(){dimSeries(-1);});
+   });
+ }
+ function dimSeries(i){   [].forEach.call(box.querySelectorAll('.rd-series'),function(g){
+     g.classList.toggle('dim',i>=0&&+g.getAttribute('data-i')!==i);
+   });
+ }
+ function hideTip(){if(tip)tip.classList.remove('on');dimSeries(-1);}
+ function placeTip(e){
+   var r=wrap.getBoundingClientRect();
+   var tw=tip.offsetWidth||190,th=tip.offsetHeight||52,
+       tx=e.clientX-r.left+14,ty=e.clientY-r.top+14;
+   if(tx+tw>r.width-6)tx=e.clientX-r.left-tw-14;
+   if(ty+th>r.height-6)ty=e.clientY-r.top-th-14;
+   tip.style.left=Math.max(4,tx)+'px';
+   tip.style.top=Math.max(4,ty)+'px';
+ }
+
+ /* The picker doubles as a coverage hint: an unselected model shows how many of
+    its benchmarks overlap the current selection, so comparable sets are easy to
+    build without leaving the page. */
+ function syncShare(sel){
+   var uni={},list=document.getElementById('plist');
+   sel.forEach(function(id){for(var b in MODEL[id].s)uni[b]=1;});
+   [].forEach.call(list.querySelectorAll('li'),function(li){
+     var inp=li.querySelector('input'),el=li.querySelector('[data-share]');
+     if(!el)return;
+     if(inp.checked||!sel.length){el.textContent='';el.className='pl-share';return;}
+     var n=0,b;
+     for(b in MODEL[inp.value].s)if(uni[b])n++;
+     el.textContent=n+' shared';
+     el.className='pl-share'+(n<3?' low':'');
+   });
+ }
+ function syncPick(sel,byB){
+   var count=0;
+   [].forEach.call(pickList.querySelectorAll('label'),function(l){
+     var inp=l.querySelector('input'),c=byB[inp.value],el=l.querySelector('.cov');
+     var off=!c;
+     inp.checked=(preset==='custom'&&customOrder)?customOrder.indexOf(inp.value)>-1:inp.checked;
+     if(inp.checked)count++;
+     else if(count>=6&&!off)off=true;
+     inp.disabled=off;
+     l.className=off?'off':'';
+     el.textContent=c?(c.cov+'/'+sel.length):'\u2014';
+     el.className='cov'+(c&&c.cov<sel.length?' warn':'');
+   });
+   if(pickCnt)pickCnt.textContent=count+' of 6 selected';
+ }
+
+ function render(){
+   hideTip();
+   var sel=PICK.selected(),axes;
+   if(sel.length<2){
+     legend.innerHTML='';axesEl.innerHTML='';cnt.textContent='';tbl.innerHTML='';
+     tabs.innerHTML='';pickPanel.hidden=true;foot.style.display='none';
+     box.innerHTML='<p class="rd-msg">Select at least two models.</p>';
+     note.textContent='Pick two to five models; the chart follows the benchmarks they share.';
+     syncShare(sel);
+     return;
+   }
+   var cand=candidates(sel),byB={},i;
+   cand.forEach(function(c){byB[c.b]=c;});
+   buildTabs(cand);
+   pickPanel.hidden=(preset!=='custom');
+   if(preset==='custom'){
+     if(!customOrder)customOrder=pick(cand,null,5).sort(byDomain).map(function(c){return c.b;});
+     axes=customOrder.map(function(b){return byB[b];}).filter(Boolean).sort(byDomain);
+   }else{
+     axes=pick(cand,preset==='balanced'?null:DOMNAME[preset],
+       preset==='balanced'?5:6).sort(byDomain);
+   }
+   syncPick(sel,byB);
+   syncShare(sel);
+   if(!axes.length){
+     legend.innerHTML='';axesEl.innerHTML='';cnt.textContent='';tbl.innerHTML='';
+     foot.style.display='none';
+     if(tbl&&tblBtn){tbl.hidden=true;tblBtn.setAttribute('aria-expanded','false');
+       tblBtn.textContent='Show as table';}
+     box.innerHTML='<p class="rd-msg">No shared benchmarks. These '+sel.length+
+       ' models share fewer than two benchmarks \u2014 add a model that overlaps '+
+       'them, or remove one.</p>';
+     note.textContent='';return;
+   }
+   shown=axes.map(function(a){return a.b;});
+   foot.style.display='';
+   renderLegend(sel,axes);
+   draw(sel,axes);
+   renderAxes(sel,axes);
+   var gaps=0,total=sel.length*axes.length;
+   sel.forEach(function(id){axes.forEach(function(a){
+     if(scoreOf(id,a.b)===null)gaps++;});});
+   var msg='Each axis places a model among the tracked models that report that benchmark '+
+     '(100 = leader, 0 = last), so scores on different scales share one chart. ';
+   msg+=gaps?('Dashed edges bridge a single missing benchmark and longer gaps stay open '+
+     '('+(total-gaps)+' of '+total+' values shown) \u2014 nothing is interpolated.'):
+     'All '+total+' values are reported by every selected model.';
+   if(preset==='custom'&&axes.length<3)msg='Pick at least three benchmarks for a useful '+
+     'shape \u2014 '+axes.length+' selected. '+msg;
+   if(preset==='custom'&&customOrder){
+     var hid=customOrder.filter(function(b){return !byB[b];}).length;
+     if(hid)msg=hid+' chosen benchmark'+(hid>1?'s are':' is')+
+       ' hidden: fewer than two selected models report '+(hid>1?'them':'it')+'. '+msg;
+   }
+   note.textContent=msg;
+   cnt.textContent=axes.length+' benchmarks \u00b7 '+sel.length+' models';
+   buildTable(sel,axes);
+ }
+ function renderAxes(sel,axes){
+   axesEl.innerHTML=axes.map(function(a){
+     return '<li><b>'+esc(a.b)+'</b> \u00b7 '+a.cov+' of '+sel.length+'</li>';}).join('');
+ }
+
+ function draw(sel,axes){
+   var W=Math.max(300,box.clientWidth||720),
+       H=Math.max(380,Math.min(620,Math.round(W))),
+       cx=W/2,cy=H/2,n=axes.length,
+       R=Math.max(80,Math.min(W,H)/2-86);
+   function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/n;
+     return [cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+   var p=[],i,k;
+   p.push('<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-labelledby="rd-ttl rd-desc">');
+   p.push('<title id="rd-ttl">Model radar over '+n+' benchmarks</title>');
+   p.push('<desc id="rd-desc">'+esc(sel.map(function(id){return NAMES[id];}).join(', '))+
+     ' across '+esc(axes.map(function(a){return a.b;}).join(', '))+
+     '. Radius is the percentile among tracked models reporting each benchmark.</desc>');
+   var g=[];
+   [25,50,75,100].forEach(function(r){
+     var pts=[];
+     for(i=0;i<n;i++){var q=pt(i,R*r/100);pts.push(r1(q[0])+','+r1(q[1]));}
+     g.push('<polygon points="'+pts.join(' ')+'"/>');
+   });
+   for(i=0;i<n;i++){var e=pt(i,R);
+     g.push('<line x1="'+r1(cx)+'" y1="'+r1(cy)+'" x2="'+r1(e[0])+'" y2="'+r1(e[1])+'"/>');}
+   p.push('<g class="rd-grid">'+g.join('')+'</g>');
+   p.push('<text class="rd-ringlab" x="'+r1(cx+5)+'" y="'+r1(cy-R/2)+'">50</text>');
+   p.push('<text class="rd-ringlab" x="'+r1(cx+5)+'" y="'+r1(cy-R+4)+'">100</text>');
+   for(i=0;i<n;i++){
+     var a=-Math.PI/2+i*2*Math.PI/n,c=Math.cos(a),s=Math.sin(a),
+         q2=pt(i,R+16),anchor=Math.abs(c)<0.3?'middle':(c>0?'start':'end'),
+         /* side labels get the margin, top/bottom get the whole width */
+         lim=Math.abs(c)<0.3?24:Math.max(8,Math.floor((W/2-R-14)/5.9)),
+         nm=axes[i].b.length>lim?axes[i].b.slice(0,lim-1)+'\\u2026':axes[i].b,
+         y=r1(q2[1]+(s>0.6?12:(s<-0.6?-4:4)));
+     p.push('<text class="rd-axis-name" x="'+r1(q2[0])+'" y="'+y+'" text-anchor="'+anchor+'">'+
+       esc(nm)+'<title>'+esc(axes[i].b)+'</title></text>');
+     p.push('<text class="rd-axis-sub" x="'+r1(q2[0])+'" y="'+r1(y+12)+
+       '" text-anchor="'+anchor+'">'+axes[i].cov+' of '+sel.length+'</text>');
+   }
+   sel.forEach(function(id,si){
+     var pv=axes.map(function(a){var v=scoreOf(id,a.b);return v===null?null:pct(a.b,v);}),
+         known=[];
+     for(i=0;i<n;i++)if(pv[i]!==null)known.push(i);
+     if(!known.length)return;
+     var fill='',solid=[],gaps=[];
+     if(known.length===n){
+       fill='M';
+       for(k=0;k<known.length;k++){var pq=pt(known[k],R*pv[known[k]]/100);
+         fill+=(k?'L':'')+r1(pq[0])+' '+r1(pq[1]);}
+       fill+='Z';
+     }
+     if(known.length>=2){
+       for(k=0;k<known.length;k++){
+         var i1=known[k],i2=known[(k+1)%known.length],di=(i2-i1+n)%n,
+             A=pt(i1,R*pv[i1]/100),B=pt(i2,R*pv[i2]/100);
+         /* A single skipped benchmark gets a dashed bridge; a longer hole stays
+            open, so a sparse series never draws a chord across the chart. */
+         if(di===1)solid.push('M'+r1(A[0])+' '+r1(A[1])+'L'+r1(B[0])+' '+r1(B[1]));
+         else if(di===2)gaps.push('M'+r1(A[0])+' '+r1(A[1])+'L'+r1(B[0])+' '+r1(B[1]));
+       }
+     }
+     var gg='<g class="rd-series r'+(si+1)+'" data-i="'+si+'">';
+     if(fill)gg+='<path class="fill" d="'+fill+'"/>';
+     if(solid.length)gg+='<path class="line" d="'+solid.join('')+'"/>';
+     if(gaps.length)gg+='<path class="line gap" d="'+gaps.join('')+'"/>';
+     known.forEach(function(idx){
+       var q3=pt(idx,R*pv[idx]/100);
+       gg+='<g class="rd-pt" data-si="'+si+'" data-ai="'+idx+'">'+
+           '<circle class="hit" cx="'+r1(q3[0])+'" cy="'+r1(q3[1])+'" r="9"/>'+
+           markerShape(si,q3[0],q3[1])+'</g>';
+     });
+     p.push(gg+'</g>');
+   });
+   p.push('</svg>');
+   box.innerHTML=p.join('');
+   [].forEach.call(box.querySelectorAll('.rd-pt'),function(node){
+     var si=+node.getAttribute('data-si'),ai=+node.getAttribute('data-ai'),
+         id=sel[si],a=axes[ai],v=scoreOf(id,a.b);
+     node.addEventListener('pointerenter',function(e){
+       dimSeries(si);
+       tip.innerHTML='<b>'+esc(NAMES[id])+'</b><br>'+esc(a.b)+': '+esc(num(v))+
+         '<br>#'+rankOf(a.b,v)+' of '+SORTED[a.b].length+' tracked';
+       tip.classList.add('on');
+       placeTip(e);
+     });
+     node.addEventListener('pointermove',placeTip);
+     node.addEventListener('pointerleave',function(){
+       tip.classList.remove('on');dimSeries(-1);});
+     node.addEventListener('click',function(){
+       if(MODEL[id].u)window.open(MODEL[id].u,'_blank','noopener');});
+   });
+ }
+
+ function buildTable(sel,axes){
+   var h=['<div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr>'+
+          '<th>Benchmark</th>'];
+   sel.forEach(function(id){h.push('<th class="num plain">'+esc(NAMES[id])+'</th>');});
+   h.push('<th class="num">Models</th></tr></thead><tbody>');
+   axes.forEach(function(a){
+     var vals=sel.map(function(id){return scoreOf(id,a.b);}),
+         best=Math.max.apply(null,vals.filter(function(v){return v!==null;}));
+     h.push('<tr><td class="name">'+esc(a.b)+'</td>'+vals.map(function(v){
+       if(v===null)return '<td class="num muted">\\u2014</td>';
+       return '<td class="num'+(v===best?' best':'')+'">'+esc(num(v))+'</td>';}).join('')+
+       '<td class="num muted">'+a.cov+'</td></tr>');
+   });
+   h.push('</tbody></table></div>');
+   tbl.innerHTML=h.join('');
+ }
+
+ if(tblBtn&&tbl){
+   tblBtn.addEventListener('click',function(){
+     var open=tbl.hidden;
+     tbl.hidden=!open;
+     tblBtn.setAttribute('aria-expanded',open?'true':'false');
+     tblBtn.textContent=open?'Hide table':'Show as table';
+   });
+ }
+ buildPickList();
+ PICK.on(render);
+ window.TL_APPLY=function(){PICK.filter();render();};
+ (function(){
+   var h=(location.hash||'').slice(1);
+   if(h==='balanced'||h==='custom')preset=h;
+   else if(DOMNAME[h])preset=h;
+ })();
+ PICK.notify();
+ var rt=null;
+ window.addEventListener('resize',function(){
+   clearTimeout(rt);rt=setTimeout(function(){hideTip();render();},150);});
+})();
+"""
 
 
 def page_matrix():
@@ -1519,6 +2038,14 @@ computed from each model's <code>config.json</code> and checked against the rele
 weights. <b>Decode</b> is an estimated single-stream speed on one RTX 4090 at 50% of its
 bandwidth — a model of what the hardware can do, not a measurement.</p>
 
+<h2>Reading the radar</h2>
+<p>Radar axes are relative, because a benchmark score of 42 means different things on
+MMLU-Pro and on Codeforces. Each axis places the model among the tracked models that report
+that benchmark: <b>100</b> is the leader, <b>0</b> is last, and the middle ring is the
+tracked median. The table under the chart shows the raw scores. A dashed edge bridges a
+single benchmark the model skips, and a longer gap is left open — nothing is interpolated,
+and an axis reported by fewer than two selected models is never drawn.</p>
+
 <h2>Licensing</h2>
 <p>Code is MIT; the data is CC BY 4.0 — reuse it with credit. The name and logo are not
 licensed, so forks should use their own identity.</p>
@@ -1613,6 +2140,7 @@ def main():
     written.append(("matrix.html", write("matrix.html", page_matrix())))
     written.append(("scatter.html", write("scatter.html", page_scatter())))
     written.append(("compare.html", write("compare.html", page_compare())))
+    written.append(("radar.html", write("radar.html", page_radar())))
     written.append(("about.html", write("about.html", page_about())))
     n = 0
     for b in BENCHES:
@@ -1623,7 +2151,7 @@ def main():
         print("  %-20s %7d bytes" % (name, size))
     # crawler + social artefacts, same set the v1 build ships
     pages = ["index.html", "models.html", "matrix.html", "scatter.html", "benchmarks.html",
-             "compare.html", "about.html"]
+             "compare.html", "radar.html", "about.html"]
     pages += ["benchmarks/%s.html" % BENCH_SLUG[b] for b in BENCHES]
     write("feed.xml", build_feed())
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % SITE)
@@ -1656,7 +2184,10 @@ benchmarks as of {lastmod}.
   KV-cache cost, decode speed), filterable by parameter size.
 - {SITE}benchmarks.html: every benchmark grouped by domain, with coverage and leader.
 - {SITE}benchmarks/<slug>.html: one leaderboard per benchmark.
-- {SITE}compare.html: side-by-side comparison of up to five models.
+- {SITE}compare.html: side-by-side table of up to five models, on the benchmarks at
+  least two of them report.
+- {SITE}radar.html: radar chart of two to five models over three to six benchmarks;
+  each axis is the model's rank among the tracked models reporting that benchmark.
 
 ## Notes
 

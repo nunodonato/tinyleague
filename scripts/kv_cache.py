@@ -559,7 +559,9 @@ def marker_regex(c):
 
     Hybrid stacks (Ling, Qwen3.8) also expose k_proj on linear-attention layers,
     so when the config advertises an MLA latent use that projection instead. The
-    optional `\\d+.` covers layers with several attention branches (LongCat).
+    optional `\\d+.` covers layers with several attention branches (LongCat), and
+    the optional named module covers projections tucked one level deeper inside
+    the attention block (ZAYA's `self_attn.qkv_proj.k_proj`).
     Fused `q_k_v_proj` (Spark X) carries K and V in a single tensor.
     Low-rank K/V (`wk_dv`, Inkling-2) is matched on the K projection only, so a
     layer is counted once rather than once per K and V tensor.
@@ -573,7 +575,8 @@ def marker_regex(c):
         tensors = r"(?:W_A_k)"
     else:
         tensors = r"(?:k_proj|q_k_v_proj|wk_dv)"
-    return re.compile(r"layers\.(\d+)\.%s\.(?:\d+\.)?%s\.weight$" % (MODULE, tensors))
+    return re.compile(r"layers\.(\d+)\.%s\.(?:\d+\.)?(?:[a-z][a-z0-9_]*\.)?%s\.weight$"
+                      % (MODULE, tensors))
 
 
 def attention_modules(model_id, c, wmap=None, limit=None):

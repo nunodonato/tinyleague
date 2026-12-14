@@ -1,0 +1,157 @@
+{
+  "model_id": "Zyphra/ZAYA1.5-8B-Diffusion",
+  "scores": [
+    {
+      "benchmark": "SWE-bench Verified",
+      "subtask": "Hermes",
+      "score": 61.1,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Coding row, Hermes harness. Card-wide setup: thinking forced on (enable_thinking: true), temperature 0.6, top-p 0.95, every model on the same harness."
+    },
+    {
+      "benchmark": "SWE-bench Pro v2",
+      "subtask": "Pi",
+      "score": 58.3,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Coding row, Pi harness."
+    },
+    {
+      "benchmark": "Terminal-Bench 2.1",
+      "subtask": "Terminus-2",
+      "score": 27.7,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Coding row, Terminus-2 harness."
+    },
+    {
+      "benchmark": "WorkBuddy Coding",
+      "subtask": "Hermes",
+      "score": 54.6,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Coding row. One of the card's three separate WorkBuddy domain evals (Coding / Security / Office), each scored on its own task set; kept as separate columns because they are not interchangeable with the aggregate 'WorkBuddy-Bench' row other cards report."
+    },
+    {
+      "benchmark": "WorkBuddy Security",
+      "subtask": "Hermes",
+      "score": 42.5,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Coding row. WorkBuddy Security domain eval."
+    },
+    {
+      "benchmark": "EnterpriseOps-Gym",
+      "subtask": "native harness, strict pass",
+      "score": 26.6,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Agentic work row; native harness, strict pass. Card spells it 'EnterpriseOpsGym'."
+    },
+    {
+      "benchmark": "WorkspaceBench Lite",
+      "subtask": "Hermes, rubric pass rate",
+      "score": 33.2,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Agentic work row; Hermes harness, rubric pass rate. Card spells it 'Workspace-Bench Lite'."
+    },
+    {
+      "benchmark": "JobBench-easy",
+      "subtask": "Hermes",
+      "score": 33.5,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Agentic work row; card row 'JobBench Easy', easy subset of JobBench."
+    },
+    {
+      "benchmark": "OfficeQA Easy",
+      "subtask": "Hermes",
+      "score": 38.6,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Agentic work row. Easy subset of OfficeQA; not the same as the 'Office-QA-Pro' benchmark other cards report."
+    },
+    {
+      "benchmark": "WorkBuddy Office",
+      "subtask": "Hermes, rule score",
+      "score": 60.4,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Agentic work row; Hermes harness, rule-based score. WorkBuddy Office domain eval."
+    },
+    {
+      "benchmark": "HMMT Feb 2026",
+      "score": 77.5,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Reasoning row; single response, no tools."
+    },
+    {
+      "benchmark": "LiveCodeBench v6",
+      "subtask": "100-prompt subset",
+      "score": 77.3,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Reasoning row; 100-prompt subset of v6."
+    },
+    {
+      "benchmark": "HLE",
+      "subtask": "Diamond, no tools",
+      "score": 6.6,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Reasoning row; card row 'HLE-Diamond', reasoning subset, single response with no tools."
+    },
+    {
+      "benchmark": "IFBench",
+      "subtask": "prompt-level strict",
+      "score": 68.5,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Reasoning row; prompt-level strict constraint accuracy."
+    },
+    {
+      "benchmark": "AA-LCR",
+      "score": 57.7,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Reasoning row; Artificial Analysis Long Context Reasoning. Card calls it the model's weakest result for its size."
+    },
+    {
+      "benchmark": "AA-Omniscience Non-Hallucination",
+      "score": 67.7,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "notes": "Card row 'AA-Omniscience, non-hallucination rate'."
+    }
+  ],
+  "gaps": [
+    "MMLU-Pro (not reported on card)",
+    "GPQA Diamond (not reported on card)",
+    "AIME 2026 (not reported; HMMT Feb 2026 is the card's math benchmark)",
+    "AA-Omniscience Accuracy (card reports only the non-hallucination rate)",
+    "τ³-bench / τ²-bench (not reported)",
+    "MCP-Atlas, BrowseComp, BFCL (not reported)",
+    "No Artificial Analysis model page (AA has no ZAYA entry), so no AA cross-check values were available"
+  ],
+  "conflicts": [],
+  "retrieved_at": "2026-12-10T22:45:00Z"
+}

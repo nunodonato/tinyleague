@@ -1,0 +1,320 @@
+{
+  "model_id": "Zyphra/ZAYA1.5-8B-Diffusion",
+  "display_name": "ZAYA1.5-8B-Diffusion",
+  "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+  "retrieved_at": "2026-12-10T22:44:46Z",
+  "html_tables": [],
+  "markdown_tables": [
+    [
+      [
+        "Item",
+        "Details"
+      ],
+      [
+        "Parameters",
+        "8.8B total, of which 1.3B are active per token. The 1.3B includes the embedding table; excluding it, 0.75B are active. The diffusion draft heads are separate from both figures: 0.67B for their own output layer and the rank-256 Markov head. The checkpoint holds 9.5B in all."
+      ],
+      [
+        "Layers",
+        "40, each compressed convolutional attention (CCA) followed by a top-1 mixture of experts; hidden size 2,048"
+      ],
+      [
+        "Experts",
+        "16 per layer, one active per token"
+      ],
+      [
+        "Vocabulary",
+        "262,272, embeddings tied with the LM head"
+      ],
+      [
+        "Context length",
+        "131,072 tokens"
+      ],
+      [
+        "Decoding",
+        "Single-forward self-speculative: 8 causal verify positions and 16 mask positions per pass, 7 drafts per pass, rank-256 Markov head"
+      ],
+      [
+        "KV cache",
+        "40 KiB per token in BF16"
+      ],
+      [
+        "License",
+        "Apache 2.0"
+      ]
+    ],
+    [
+      [
+        "Mode",
+        "What runs",
+        "`--speculative-config`"
+      ],
+      [
+        "Single-forward",
+        "Mask positions ride along each verification pass; 7 drafts per pass",
+        "`'{\"method\": \"single_forward\"}'`"
+      ],
+      [
+        "Double-forward",
+        "A separate mask-position pass after each verification pass; 15 drafts per pass",
+        "`'{\"method\": \"double_forward\", \"speculator_options\": {\"draft_temperature_scale\": 0.8}}'`"
+      ],
+      [
+        "Autoregressive",
+        "Plain decoding",
+        "leave it out"
+      ]
+    ],
+    [
+      [
+        "Eval",
+        "Setup",
+        "ZAYA1.5-8B-Diffusion",
+        "Ling-3.0-Tiny",
+        "Qwen3.5-4B",
+        "LFM2.5-24B-A2B",
+        "Nemotron 3.5 Lightning",
+        "Laguna XS 2.1"
+      ],
+      [
+        "Size class",
+        "",
+        "under 10B",
+        "under 10B",
+        "under 10B",
+        "24B to 33B",
+        "24B to 33B",
+        "24B to 33B"
+      ],
+      [
+        "Parameters (total · active)",
+        "",
+        "8.8B · 1.3B",
+        "7.9B · 1.4B",
+        "4.2B dense",
+        "24B · 2.5B",
+        "32B · 3.6B",
+        "33B · 3.0B"
+      ],
+      [
+        "**Average of 16**",
+        "",
+        "**49.5**",
+        "40.5",
+        "37.2",
+        "40.9",
+        "**49.5**",
+        "41.8"
+      ],
+      [
+        "*Coding*",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "SWE-bench Verified",
+        "Hermes",
+        "**61.1**",
+        "48.1",
+        "51.1",
+        "51.8",
+        "54.9",
+        "60.2"
+      ],
+      [
+        "SWE-bench Pro v2",
+        "Pi",
+        "58.3",
+        "45.6",
+        "35.8",
+        "41.1",
+        "53.7",
+        "**77.4**"
+      ],
+      [
+        "Terminal-Bench 2.1",
+        "Terminus-2",
+        "27.7",
+        "27.7",
+        "17.5",
+        "15.3",
+        "26.5",
+        "**29.0**"
+      ],
+      [
+        "WorkBuddy Coding",
+        "Hermes",
+        "54.6",
+        "37.8",
+        "31.4",
+        "41.1",
+        "43.9",
+        "**60.7**"
+      ],
+      [
+        "WorkBuddy Security",
+        "Hermes",
+        "42.5",
+        "33.4",
+        "36.1",
+        "39.8",
+        "**43.7**",
+        "37.1"
+      ],
+      [
+        "*Agentic work*",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "EnterpriseOpsGym",
+        "native harness, strict pass",
+        "26.6",
+        "15.0",
+        "23.9",
+        "18.2",
+        "25.5",
+        "**32.7**"
+      ],
+      [
+        "Workspace-Bench Lite",
+        "Hermes, rubric pass rate",
+        "33.2",
+        "31.7",
+        "26.8",
+        "30.9",
+        "37.4",
+        "**37.6**"
+      ],
+      [
+        "JobBench Easy",
+        "Hermes",
+        "33.5",
+        "29.8",
+        "27.3",
+        "27.3",
+        "**40.7**",
+        "34.9"
+      ],
+      [
+        "OfficeQA Easy",
+        "Hermes",
+        "38.6",
+        "19.1",
+        "22.1",
+        "20.5",
+        "**46.4**",
+        "43.4"
+      ],
+      [
+        "WorkBuddy Office",
+        "Hermes, rule score",
+        "60.4",
+        "49.6",
+        "51.9",
+        "49.3",
+        "60.3",
+        "**65.7**"
+      ],
+      [
+        "*Reasoning*",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "HMMT Feb 2026",
+        "",
+        "**77.5**",
+        "66.5",
+        "65.7",
+        "71.4",
+        "75.3",
+        "45.4"
+      ],
+      [
+        "LiveCodeBench v6",
+        "100-prompt subset",
+        "77.3",
+        "60.8",
+        "60.0",
+        "72.5",
+        "**78.2**",
+        "59.0"
+      ],
+      [
+        "HLE-Diamond",
+        "reasoning subset",
+        "**6.6**",
+        "5.0",
+        "4.3",
+        "**6.6**",
+        "6.5",
+        "6.3"
+      ],
+      [
+        "IFBench",
+        "prompt-level strict",
+        "68.5",
+        "60.9",
+        "58.6",
+        "**72.1**",
+        "71.3",
+        "29.3"
+      ],
+      [
+        "AA-LCR",
+        "",
+        "57.7",
+        "60.5",
+        "**64.0**",
+        "35.2",
+        "59.8",
+        "43.0"
+      ],
+      [
+        "AA-Omniscience",
+        "non-hallucination rate",
+        "67.7",
+        "56.8",
+        "19.4",
+        "60.4",
+        "**68.2**",
+        "7.7"
+      ]
+    ],
+    [
+      [
+        "",
+        "1 request",
+        "128 concurrent requests"
+      ],
+      [
+        "Decode throughput (tokens/s)",
+        "1,215",
+        "25,468"
+      ],
+      [
+        "Speedup over the same weights decoding autoregressively",
+        "2.1x",
+        "1.4x"
+      ]
+    ]
+  ],
+  "sections": [],
+  "raw_chars": 11808
+}

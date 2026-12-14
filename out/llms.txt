@@ -1,14 +1,14 @@
 # Tiny League
 
-> Benchmark scores for 48 recent small open-weight models (1.5B to 285B,
-> official weights only, current versions), with 123 benchmarks, a
+> Benchmark scores for 50 recent small open-weight models (1.5B to 285B,
+> official weights only, current versions), with 131 benchmarks, a
 > sortable scores matrix and scatter charts, and each model's derived KV-cache cost
 > at 128K tokens.
 
 Tiny League is a curated league table of benchmark scores for small open-weight
 language models. Scope: 1.5B to 285B total parameters, official developer-org
-weights only, current versions only. 48 models and 123
-benchmarks as of 2026-12-04.
+weights only, current versions only. 50 models and 131
+benchmarks as of 2026-12-10.
 
 ## Sections
 
@@ -19,7 +19,10 @@ benchmarks as of 2026-12-04.
   KV-cache cost, decode speed), filterable by parameter size.
 - https://tinyleague.org/benchmarks.html: every benchmark grouped by domain, with coverage and leader.
 - https://tinyleague.org/benchmarks/<slug>.html: one leaderboard per benchmark.
-- https://tinyleague.org/compare.html: side-by-side comparison of up to five models.
+- https://tinyleague.org/compare.html: side-by-side table of up to five models, on the benchmarks at
+  least two of them report.
+- https://tinyleague.org/radar.html: radar chart of two to five models over three to six benchmarks;
+  each axis is the model's rank among the tracked models reporting that benchmark.
 
 ## Notes
 

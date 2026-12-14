@@ -262,6 +262,82 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
 }
 .sc-empty { padding: 46px 12px; text-align: center; color: var(--muted); margin: 0; }
 
+/* ---------- radar (Compare view) ---------- */
+
+.rd-wrap {
+  position: relative; padding: 10px 8px 4px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.rd-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rd-grid polygon, .rd-grid line { fill: none; stroke: var(--chart-grid); stroke-width: 1; }
+.rd-ringlab { fill: var(--chart-tick); font-size: 10px; }
+.rd-axis-name { fill: var(--chart-label); font-size: 11.5px; font-weight: 650; }
+.rd-axis-sub { fill: var(--chart-tick); font-size: 10px; }
+.rd-series { color: var(--series-1); transition: opacity .12s ease; }
+.rd-series.r2 { color: var(--series-2); }
+.rd-series.r3 { color: var(--series-3); }
+.rd-series.r4 { color: var(--series-4); }
+.rd-series.r5 { color: var(--series-5); }
+.rd-series.dim { opacity: .15; }
+.rd-series .fill { fill: currentColor; fill-opacity: .09; stroke: none; }
+.rd-series .line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.rd-series .line.gap { stroke-dasharray: 3 3; stroke-opacity: .8; }
+.rd-series .mk { fill: var(--surface); stroke: currentColor; stroke-width: 2;
+                 stroke-linejoin: round; }
+.rd-series .mk.plus { fill: none; stroke-linecap: round; }
+.rd-series .hit { fill: transparent; stroke: none; }
+.rd-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.rd-key {
+  display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 8px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  font: inherit; font-size: 12.5px; font-weight: 650; color: var(--ink-2); cursor: default;
+}
+.rd-key .mk-ico { width: 11px; height: 11px; flex: 0 0 auto; fill: currentColor; }
+.rd-key.r1 { color: var(--series-1); }
+.rd-key.r2 { color: var(--series-2); }
+.rd-key.r3 { color: var(--series-3); }
+.rd-key.r4 { color: var(--series-4); }
+.rd-key.r5 { color: var(--series-5); }
+.rd-key b { color: var(--ink-2); font-weight: 650; }
+.rd-key:hover { border-color: var(--ink-2); }
+.rd-key.off { opacity: .5; }
+.rd-key .nd { color: var(--faint); font-size: 11px; font-weight: 600; }
+.rd-axes { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; padding: 0; list-style: none; }
+.rd-axes li { font-size: 12px; color: var(--muted); }
+.rd-axes b { color: var(--ink-2); font-weight: 650; }
+.rd-pick {
+  margin: 0 0 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); overflow: hidden;
+}
+.rd-pick[hidden] { display: none; }
+.rd-pick-top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 9px 10px; border-bottom: 1px solid var(--line-2);
+}
+.rd-pick-top .search { flex: 1 1 200px; max-width: none; height: 32px; font-size: 12.5px; }
+.rd-pick-list { max-height: 290px; overflow: auto; padding: 4px 0 8px; }
+.rd-pick-list h4 {
+  margin: 8px 12px 3px; font-size: 10.5px; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--faint);
+}
+.rd-pick-list label {
+  display: flex; align-items: center; gap: 8px; padding: 4px 12px;
+  font-size: 12.5px; cursor: pointer;
+}
+.rd-pick-list label:hover { background: var(--row-hover); }
+.rd-pick-list label.off { opacity: .45; cursor: not-allowed; }
+.rd-pick-list label.off:hover { background: none; }
+.rd-pick-list .cov { margin-left: auto; color: var(--faint); font-size: 11.5px;
+                     font-variant-numeric: tabular-nums; }
+.rd-pick-list .cov.warn { color: var(--amber); }
+.rd-pick-list input { accent-color: var(--accent); }
+.pl-share { margin-left: auto; font-size: 11px; color: var(--faint);
+            font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-share.low { color: var(--amber); }
+.pl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rd-msg { padding: 46px 12px; text-align: center; color: var(--muted); margin: 0; }
+.rd-msg b { color: var(--ink-2); }
+
 /* ---------- tables ---------- */
 
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 12px; }

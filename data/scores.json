@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T09:09:20Z",
+  "generated_at": "2026-12-10T22:44:26Z",
   "models": [
     {
       "model_id": "Qwen/Qwen3.8-27B",
@@ -9999,6 +9999,642 @@
       ],
       "conflicts": [],
       "retrieved_at": "2026-12-04T09:00:00Z"
+    },
+    {
+      "model_id": "Nanbeige/Nanbeige4.3-3B",
+      "scores": [
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "score": 68.57,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Main results table, thinking mode (preserve_thinking=true)."
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "subtask": "vendor harness",
+          "score": 12.15,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode. AA's independent run of Terminal-Bench 4.1 scores 9.6% (see conflicts)."
+        },
+        {
+          "benchmark": "SWE Atlas",
+          "subtask": "QnA",
+          "score": 41.1,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card row 'SWE-Atlas-QnA'. Thinking mode."
+        },
+        {
+          "benchmark": "SWE-bench Pro",
+          "score": 67.85,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode."
+        },
+        {
+          "benchmark": "DeepSWE",
+          "score": 21.24,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card states no version, so left unversioned. Thinking mode."
+        },
+        {
+          "benchmark": "NL2Repo-Bench",
+          "score": 39.11,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card row 'NL2Repo'. Thinking mode."
+        },
+        {
+          "benchmark": "SkillsBench",
+          "score": 50.68,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode."
+        },
+        {
+          "benchmark": "Toolathlon-Verified",
+          "score": 64.8,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card row 'Toolathlon-verified'. Thinking mode."
+        },
+        {
+          "benchmark": "ClawEval",
+          "score": 71.97,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card row 'Claw-Eval'; pass setting not stated. Thinking mode."
+        },
+        {
+          "benchmark": "AutomationBench",
+          "score": 57.17,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode. AA's independent run (AutomationBench-AA) scores 58.2%."
+        },
+        {
+          "benchmark": "EnterpriseOps-Gym",
+          "score": 43.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode."
+        },
+        {
+          "benchmark": "Agents' Last Exam",
+          "subtask": "ALE-CLI v1.1",
+          "score": 10.3,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card row 'ALE-CLI v1.1'. Thinking mode."
+        },
+        {
+          "benchmark": "DeepPlanning",
+          "score": 35.8,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode."
+        },
+        {
+          "benchmark": "YC-bench",
+          "score": 107.2,
+          "metric": "USD",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Reported in USD (final bank balance), not a percentage; excluded from the card's own average. Thinking mode."
+        },
+        {
+          "benchmark": "WorkBuddy-Bench",
+          "score": 52.19,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode."
+        },
+        {
+          "benchmark": "WorkspaceBench Lite",
+          "score": 58.17,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode; non-thinking mode scores 50.41."
+        },
+        {
+          "benchmark": "BankerToolBench",
+          "score": 41.1,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode; non-thinking mode scores 34.52."
+        },
+        {
+          "benchmark": "Office-QA-Pro v2",
+          "score": 25.56,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card row 'OfficeQA-Pro v2'; kept as its own versioned column because the roster's Office-QA-Pro entries do not state a version. Thinking mode."
+        },
+        {
+          "benchmark": "SpreadsheetBench v2",
+          "score": 19.7,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode."
+        },
+        {
+          "benchmark": "GDPval",
+          "score": 71.37,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode; non-thinking mode scores 62.35. AA has no GDPval figure for this model."
+        },
+        {
+          "benchmark": "JobBench",
+          "score": 16.35,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Main-table value equals the Claude Code harness column of the card's harness table; harness averages are 14.93 (CodeBuddy Code) / 12.30 (DeepSeek Harness) / 16.35 (Claude Code). Thinking mode."
+        },
+        {
+          "benchmark": "JobBench-easy",
+          "score": 50.53,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Easy subset of JobBench, reported as a separate row on the card. Thinking mode."
+        },
+        {
+          "benchmark": "APEX-Agents v1.1",
+          "score": 20.8,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode."
+        },
+        {
+          "benchmark": "FinFIRST",
+          "score": 50.79,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode."
+        },
+        {
+          "benchmark": "HarveyLAB",
+          "score": 10.16,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card row 'HarveyLAB'; the roster's Harvey LAB-AA v1.1 is AA's variant, so this is left as its own column. Thinking mode."
+        },
+        {
+          "benchmark": "Draco",
+          "score": 64.22,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card row 'DRACO'; equals the Claude Code harness column of the harness table (avg 61.12). Thinking mode."
+        },
+        {
+          "benchmark": "BrowseComp-zh",
+          "score": 54.76,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card row 'BrowseComp-ZH'. Thinking mode."
+        },
+        {
+          "benchmark": "BrowseComp",
+          "score": 48.83,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Equals the Claude Code harness column of the harness table (avg 48.21). Thinking mode."
+        },
+        {
+          "benchmark": "XBench-DS-2510",
+          "score": 50.62,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card row 'xbench-DeepSearch-2510'. Thinking mode."
+        },
+        {
+          "benchmark": "HLE",
+          "subtask": "with search",
+          "score": 44.41,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card row 'HLE w/ search'. Thinking mode. AA separately reports HLE Diamond (no tools) at 11.5% — different setting, see conflicts."
+        },
+        {
+          "benchmark": "DeepResearch Bench II",
+          "score": 40.48,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode; non-thinking mode scores 40.66."
+        },
+        {
+          "benchmark": "ResearchRubrics",
+          "score": 55.63,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode."
+        },
+        {
+          "benchmark": "FrontierFinance",
+          "score": 49.4,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode."
+        },
+        {
+          "benchmark": "GPQA Diamond",
+          "score": 89.4,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode. No AA run published."
+        },
+        {
+          "benchmark": "AIME 2026",
+          "score": 95.08,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode."
+        },
+        {
+          "benchmark": "HMMT",
+          "score": 82.81,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card states only 'HMMT' with no edition, so left unversioned. Thinking mode."
+        },
+        {
+          "benchmark": "IMO",
+          "score": 75.94,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card states only 'IMO' (no AnswerBench/ProofBench variant named), so left unversioned. Thinking mode."
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "score": 80.15,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode."
+        },
+        {
+          "benchmark": "SciCode",
+          "score": 42.61,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Thinking mode. AA has no SciCode figure for this model."
+        },
+        {
+          "benchmark": "AA-LCR",
+          "score": 79.12,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Vendor-run AA-LCR. Thinking mode. AA's own model page has no LCR figure."
+        },
+        {
+          "benchmark": "MLCR",
+          "score": 72.68,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "notes": "Card row 'MLCR'. Kept separate from the roster's MLCR-AA column, which is AA's own (much lower-scoring) variant. Thinking mode."
+        },
+        {
+          "benchmark": "Terminal-Bench Science 0.1",
+          "score": 0.48,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/nanbeige4-3-3b",
+          "notes": "AA run (0.00476)."
+        },
+        {
+          "benchmark": "FrontierCode 2.0",
+          "subtask": "AA FrontierCode-AA 2.0",
+          "score": 3.91,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/nanbeige4-3-3b",
+          "notes": "AA run (frontierCode20 = 0.0391)."
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "score": 58.15,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/nanbeige4-3-3b",
+          "notes": "AA's own AutomationBench run (0.5815); the card's AutomationBench (57.17%) is a separate column."
+        },
+        {
+          "benchmark": "CritPt",
+          "subtask": "v2, hard subset",
+          "score": 2.5,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/nanbeige4-3-3b",
+          "notes": "AA run (critptAgenticHard = 0.025). Not reported on the card."
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "subtask": "AA all-pass",
+          "score": 9.2,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/nanbeige4-3-3b",
+          "notes": "AA run (gdpPdfAllPass = 0.092). Not reported on the card."
+        },
+        {
+          "benchmark": "AA-Omniscience Accuracy",
+          "subtask": "v1.1",
+          "score": 19.1,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/nanbeige4-3-3b",
+          "notes": "AA run (omniscienceAccuracy = 0.191)."
+        },
+        {
+          "benchmark": "AA-Omniscience Non-Hallucination",
+          "subtask": "v1.1",
+          "score": 72.89,
+          "metric": "%",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/nanbeige4-3-3b",
+          "notes": "Derived from AA's hallucination rate 0.2711 (1 - rate)."
+        },
+        {
+          "benchmark": "AA-Omniscience Index",
+          "subtask": "v1.1",
+          "score": -2.83,
+          "metric": "idx",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/nanbeige4-3-3b",
+          "notes": "AA run (omniscience = -2.833)."
+        }
+      ],
+      "gaps": [
+        "MMLU-Pro",
+        "MMLU-Redux",
+        "SWE-bench Verified",
+        "IFEval",
+        "IFBench",
+        "τ²-bench",
+        "τ³-bench",
+        "BFCL v4",
+        "MCP-Atlas",
+        "MMMU Pro",
+        "HLE (no-tools)",
+        "AA-Briefcase 1.1",
+        "Arena / Elo",
+        "AA publishes no GPQA / AIME / IFBench / SciCode / AA-LCR / τ²-bench / GDPval figures for this model (most AA legacy evals are null on its page)",
+        "independent reproduction (all 41 card scores are self-reported)"
+      ],
+      "conflicts": [
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "values": [
+            {
+              "score": 12.15,
+              "source": "huggingface-model-card"
+            },
+            {
+              "score": 9.6,
+              "source": "artificial-analysis"
+            }
+          ],
+          "resolution": "Card kept as primary; AA's independent harness run (terminalBench41 = 0.0960) recorded here only."
+        },
+        {
+          "benchmark": "HLE",
+          "values": [
+            {
+              "score": 44.41,
+              "source": "huggingface-model-card"
+            },
+            {
+              "score": 11.5,
+              "source": "artificial-analysis"
+            }
+          ],
+          "resolution": "Different settings, not a real disagreement: card is HLE with search (44.41%), AA is HLE Diamond without tools (11.5%). Card value kept as the HLE entry."
+        },
+        {
+          "benchmark": "Office-QA-Pro v2",
+          "values": [
+            {
+              "score": 25.56,
+              "source": "huggingface-model-card"
+            }
+          ],
+          "resolution": "Card names v2 explicitly; the roster's unversioned Office-QA-Pro column (Nanbeige4.2 21.1, Surogate 51.9) may be an earlier version, so this stays a separate versioned column rather than being folded in."
+        },
+        {
+          "benchmark": "MLCR",
+          "values": [
+            {
+              "score": 72.68,
+              "source": "huggingface-model-card"
+            },
+            {
+              "score": 6.11,
+              "source": "artificial-analysis"
+            }
+          ],
+          "resolution": "Roster's MLCR-AA (MiniCPM5-15B: 6.11%) is AA's own variant on a different scale; the card's MLCR is recorded under the plain name so the two are not mixed."
+        }
+      ],
+      "retrieved_at": "2026-12-09T10:40:00Z"
+    },
+    {
+      "model_id": "Zyphra/ZAYA1.5-8B-Diffusion",
+      "scores": [
+        {
+          "benchmark": "SWE-bench Verified",
+          "subtask": "Hermes",
+          "score": 61.1,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Coding row, Hermes harness. Card-wide setup: thinking forced on (enable_thinking: true), temperature 0.6, top-p 0.95, every model on the same harness."
+        },
+        {
+          "benchmark": "SWE-bench Pro v2",
+          "subtask": "Pi",
+          "score": 58.3,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Coding row, Pi harness."
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "subtask": "Terminus-2",
+          "score": 27.7,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Coding row, Terminus-2 harness."
+        },
+        {
+          "benchmark": "WorkBuddy Coding",
+          "subtask": "Hermes",
+          "score": 54.6,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Coding row. One of the card's three separate WorkBuddy domain evals (Coding / Security / Office), each scored on its own task set; kept as separate columns because they are not interchangeable with the aggregate 'WorkBuddy-Bench' row other cards report."
+        },
+        {
+          "benchmark": "WorkBuddy Security",
+          "subtask": "Hermes",
+          "score": 42.5,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Coding row. WorkBuddy Security domain eval."
+        },
+        {
+          "benchmark": "EnterpriseOps-Gym",
+          "subtask": "native harness, strict pass",
+          "score": 26.6,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Agentic work row; native harness, strict pass. Card spells it 'EnterpriseOpsGym'."
+        },
+        {
+          "benchmark": "WorkspaceBench Lite",
+          "subtask": "Hermes, rubric pass rate",
+          "score": 33.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Agentic work row; Hermes harness, rubric pass rate. Card spells it 'Workspace-Bench Lite'."
+        },
+        {
+          "benchmark": "JobBench-easy",
+          "subtask": "Hermes",
+          "score": 33.5,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Agentic work row; card row 'JobBench Easy', easy subset of JobBench."
+        },
+        {
+          "benchmark": "OfficeQA Easy",
+          "subtask": "Hermes",
+          "score": 38.6,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Agentic work row. Easy subset of OfficeQA; not the same as the 'Office-QA-Pro' benchmark other cards report."
+        },
+        {
+          "benchmark": "WorkBuddy Office",
+          "subtask": "Hermes, rule score",
+          "score": 60.4,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Agentic work row; Hermes harness, rule-based score. WorkBuddy Office domain eval."
+        },
+        {
+          "benchmark": "HMMT Feb 2026",
+          "score": 77.5,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Reasoning row; single response, no tools."
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "subtask": "100-prompt subset",
+          "score": 77.3,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Reasoning row; 100-prompt subset of v6."
+        },
+        {
+          "benchmark": "HLE",
+          "subtask": "Diamond, no tools",
+          "score": 6.6,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Reasoning row; card row 'HLE-Diamond', reasoning subset, single response with no tools."
+        },
+        {
+          "benchmark": "IFBench",
+          "subtask": "prompt-level strict",
+          "score": 68.5,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Reasoning row; prompt-level strict constraint accuracy."
+        },
+        {
+          "benchmark": "AA-LCR",
+          "score": 57.7,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Reasoning row; Artificial Analysis Long Context Reasoning. Card calls it the model's weakest result for its size."
+        },
+        {
+          "benchmark": "AA-Omniscience Non-Hallucination",
+          "score": 67.7,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "notes": "Card row 'AA-Omniscience, non-hallucination rate'."
+        }
+      ],
+      "gaps": [
+        "MMLU-Pro (not reported on card)",
+        "GPQA Diamond (not reported on card)",
+        "AIME 2026 (not reported; HMMT Feb 2026 is the card's math benchmark)",
+        "AA-Omniscience Accuracy (card reports only the non-hallucination rate)",
+        "τ³-bench / τ²-bench (not reported)",
+        "MCP-Atlas, BrowseComp, BFCL (not reported)",
+        "No Artificial Analysis model page (AA has no ZAYA entry), so no AA cross-check values were available"
+      ],
+      "conflicts": [],
+      "retrieved_at": "2026-12-10T22:45:00Z"
     }
   ]
 }
