@@ -101,7 +101,7 @@ value as primary and record both under `conflicts`.
 ## Pull request checklist
 
 - [ ] `validate.py` prints `PASS`
-- [ ] `out/` regenerated (`git status` shows the rebuilt files)
+- [ ] `scripts/build_v2.py` runs clean locally (`out/` is gitignored — do not commit it)
 - [ ] one model (or one logical change) per PR
 - [ ] scores are sourced, and nothing is estimated
 - [ ] if you changed the build, the page still works from `file://`

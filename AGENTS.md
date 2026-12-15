@@ -14,7 +14,7 @@ The site is a **static multi-page build** — no framework, no client router:
 .venv/bin/python scripts/build_v2.py      # -> out/
 ```
 
-`out/` is the deployable artifact: `index.html` (home), `models.html`, `matrix.html`
+`out/` (gitignored, generated — never commit it) is the deployable artifact: `index.html` (home), `models.html`, `matrix.html`
 (scores matrix), `scatter.html` (score charts) and `radar.html` (compare radar),
 `benchmarks.html` + one leaderboard per benchmark under `benchmarks/`, `compare.html`,
 `about.html`, plus `robots.txt`, `sitemap.xml`, `llms.txt`, `og.png`
@@ -99,7 +99,7 @@ corroborate. Rules:
 | `data/raw/<org>__<name>.json` | One researched score record per model (**double underscore**). |
 | `data/raw/<org>__<name>.draft.json` | Cleaned table extraction of the card (intermediate, auto). |
 | `schema/*.json` | JSON Schemas — enforced by `validate.py`. |
-| `out/` | The built site — **this is what is deployed** (see [The build](#the-build)). |
+| `out/` | The built site — **this is what is deployed**; generated and gitignored, never committed (see [The build](#the-build)). |
 | `out/robots.txt`, `out/llms.txt`, `out/sitemap.xml` | Crawler/agent metadata, emitted by `build_v2.py`. |
 | `out/og.png` | 1200×630 social card (Open Graph / Twitter), built from the data at generate time (`build_og_svg` → `rsvg-convert`; skipped with a warning if that tool is missing, keeping the previous PNG). |
 | `scripts/web/style.css` | Design tokens (light + dark). Inlined by the build. |
