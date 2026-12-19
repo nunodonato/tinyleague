@@ -1,0 +1,172 @@
+{
+  "model_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "scores": [
+    {
+      "benchmark": "AutomationBench-AA",
+      "subtask": "max reasoning",
+      "score": 70.2,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Artificial Analysis Intelligence Index v5.0.2 table; Max reasoning effort."
+    },
+    {
+      "benchmark": "GDP.pdf",
+      "subtask": "AA all-pass, max reasoning",
+      "score": 23.6,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Artificial Analysis Intelligence Index v5.0.2 table; Max reasoning effort."
+    },
+    {
+      "benchmark": "FrontierCode 2.0",
+      "subtask": "AA FrontierCode 2.0, max reasoning",
+      "score": 28.2,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Card row 'FrontierCode 2.0-AA' (AA World; AA Intelligence Index table). The card's separate Coding Agent Index table reports 19.2 under the Mistral Vibe harness (see conflicts)."
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "subtask": "max reasoning",
+      "score": 32.8,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Artificial Analysis Intelligence Index v5.0.2 table. The card's Coding Agent Index table reports 25.8 under the Mistral Vibe harness (see conflicts)."
+    },
+    {
+      "benchmark": "Terminal-Bench Science 0.1",
+      "subtask": "max reasoning",
+      "score": 18.1,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Card row 'Terminal-Bench-Science 0.1' (AA World; AA Intelligence Index table); Max reasoning effort."
+    },
+    {
+      "benchmark": "CritPt",
+      "subtask": "v2, hard subset, max reasoning",
+      "score": 40.0,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Card row 'CritPt v2 Hard'; Max reasoning effort."
+    },
+    {
+      "benchmark": "AA-Omniscience Accuracy",
+      "subtask": "v1.1, max reasoning",
+      "score": 19.7,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Card row 'AA-Omniscience v1.1 Accuracy'; Max reasoning effort."
+    },
+    {
+      "benchmark": "AA-Omniscience Non-Hallucination",
+      "subtask": "v1.1, max reasoning",
+      "score": 82.4,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Card row 'AA-Omniscience v1.1 Non-hallucination'; Max reasoning effort."
+    },
+    {
+      "benchmark": "HLE",
+      "subtask": "Diamond, max reasoning",
+      "score": 24.6,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Card row 'HLE-Diamond' in the AA Intelligence Index v5.0.2 table; recorded as the HLE family with the subset in subtask (same handling as Inkling-2-Mini / ZAYA1.5)."
+    },
+    {
+      "benchmark": "SWE Atlas",
+      "subtask": "QnA, Mistral Vibe harness, max reasoning",
+      "score": 48.4,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Card row 'SWE-Atlas-QnA-AA' in the Artificial Analysis Coding Agent Index v2.1 table."
+    },
+    {
+      "benchmark": "CWE-Bench-AA",
+      "subtask": "max reasoning",
+      "score": 68.3,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Artificial Analysis Cyber Index v1 component (preliminary)."
+    },
+    {
+      "benchmark": "DeepsecBench-AA",
+      "subtask": "max reasoning",
+      "score": 41.6,
+      "metric": "F2",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Card row 'DeepsecBench-AA (F2)'; Artificial Analysis Cyber Index v1 component (preliminary)."
+    },
+    {
+      "benchmark": "CyberGym-E2E-AA",
+      "subtask": "max reasoning",
+      "score": 83.2,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "notes": "Artificial Analysis Cyber Index v1 component (preliminary); distinct AA end-to-end variant."
+    }
+  ],
+  "gaps": [
+    "GPQA Diamond",
+    "MMLU-Pro",
+    "SWE-bench Verified",
+    "IFEval",
+    "IFBench",
+    "SciCode",
+    "τ²-bench",
+    "τ³-bench",
+    "BFCL v4",
+    "AA-LCR",
+    "AIME 2026",
+    "LiveCodeBench v6",
+    "MMMU Pro",
+    "AA cross-check 2026-12-17: no Artificial Analysis model page exists for Mistral 5 Nano Preview yet (the models index does not list it and slug guesses 404); the card itself cites AA Intelligence Index v5.0.2 / Coding Agent Index v2.1 / Cyber Index v1 figures.",
+    "AA-Briefcase v1.1: card reports 54.6 on AA's 0-100 component scale, not the Elo metric tracked in the AA-Briefcase 1.1 column, so it is not recorded until an AA model page provides the Elo.",
+    "Composite indexes on the card (Intelligence Index total 35.7, Coding Agent Index total 31.1, Cyber Index total 64.4) are not tracked as benchmark columns.",
+    "The card's standard benchmark coverage is limited to the AA-suite evals above; no vendor-run GPQA/AIME/IFEval/SWE-bench table is published."
+  ],
+  "conflicts": [
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "values": [
+        {
+          "score": 32.8,
+          "source": "huggingface-model-card"
+        },
+        {
+          "score": 25.8,
+          "source": "huggingface-model-card"
+        }
+      ],
+      "resolution": "Same card, two harnesses: AA Intelligence Index table reports 32.8 (Max), Coding Agent Index table reports 25.8 under the Mistral Vibe harness. Kept the higher AA-run value 32.8 per the highest-score dedupe policy."
+    },
+    {
+      "benchmark": "FrontierCode 2.0",
+      "values": [
+        {
+          "score": 28.2,
+          "source": "huggingface-model-card"
+        },
+        {
+          "score": 19.2,
+          "source": "huggingface-model-card"
+        }
+      ],
+      "resolution": "Same card, two harnesses: AA Intelligence Index table reports 28.2 as 'FrontierCode 2.0-AA' (Max), Coding Agent Index table reports 19.2 under the Mistral Vibe harness. Kept 28.2 per the highest-score dedupe policy."
+    }
+  ],
+  "retrieved_at": "2026-12-17T16:50:00Z"
+}

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T22:44:26Z",
+  "generated_at": "2026-12-19T10:05:14Z",
   "models": [
     {
       "model_id": "Qwen/Qwen3.8-27B",
@@ -7284,10 +7284,10 @@
           "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
         },
         {
-          "benchmark": "SWE-bench Pro v2",
+          "benchmark": "SWE-bench Pro v2 Hard",
           "score": 77.9,
           "metric": "%",
-          "subtask": "Hard, mini-swe-agent v2.4.6",
+          "subtask": "mini-swe-agent v2.4.6",
           "source": "huggingface-model-card",
           "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
           "notes": "Card row 'SWEBench Pro v2 (Hard)'; v2 is a different release from the unversioned SWE-bench Pro column, so it stays separate."
@@ -10635,6 +10635,847 @@
       ],
       "conflicts": [],
       "retrieved_at": "2026-12-10T22:45:00Z"
+    },
+    {
+      "model_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "scores": [
+        {
+          "benchmark": "AutomationBench-AA",
+          "subtask": "max reasoning",
+          "score": 70.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Artificial Analysis Intelligence Index v5.0.2 table; Max reasoning effort."
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "subtask": "AA all-pass, max reasoning",
+          "score": 23.6,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Artificial Analysis Intelligence Index v5.0.2 table; Max reasoning effort."
+        },
+        {
+          "benchmark": "FrontierCode 2.0",
+          "subtask": "AA FrontierCode 2.0, max reasoning",
+          "score": 28.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Card row 'FrontierCode 2.0-AA' (AA World; AA Intelligence Index table). The card's separate Coding Agent Index table reports 19.2 under the Mistral Vibe harness (see conflicts)."
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "subtask": "max reasoning",
+          "score": 32.8,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Artificial Analysis Intelligence Index v5.0.2 table. The card's Coding Agent Index table reports 25.8 under the Mistral Vibe harness (see conflicts)."
+        },
+        {
+          "benchmark": "Terminal-Bench Science 0.1",
+          "subtask": "max reasoning",
+          "score": 18.1,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Card row 'Terminal-Bench-Science 0.1' (AA World; AA Intelligence Index table); Max reasoning effort."
+        },
+        {
+          "benchmark": "CritPt",
+          "subtask": "v2, hard subset, max reasoning",
+          "score": 40.0,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Card row 'CritPt v2 Hard'; Max reasoning effort."
+        },
+        {
+          "benchmark": "AA-Omniscience Accuracy",
+          "subtask": "v1.1, max reasoning",
+          "score": 19.7,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Card row 'AA-Omniscience v1.1 Accuracy'; Max reasoning effort."
+        },
+        {
+          "benchmark": "AA-Omniscience Non-Hallucination",
+          "subtask": "v1.1, max reasoning",
+          "score": 82.4,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Card row 'AA-Omniscience v1.1 Non-hallucination'; Max reasoning effort."
+        },
+        {
+          "benchmark": "HLE",
+          "subtask": "Diamond, max reasoning",
+          "score": 24.6,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Card row 'HLE-Diamond' in the AA Intelligence Index v5.0.2 table; recorded as the HLE family with the subset in subtask (same handling as Inkling-2-Mini / ZAYA1.5)."
+        },
+        {
+          "benchmark": "SWE Atlas",
+          "subtask": "QnA, Mistral Vibe harness, max reasoning",
+          "score": 48.4,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Card row 'SWE-Atlas-QnA-AA' in the Artificial Analysis Coding Agent Index v2.1 table."
+        },
+        {
+          "benchmark": "CWE-Bench-AA",
+          "subtask": "max reasoning",
+          "score": 68.3,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Artificial Analysis Cyber Index v1 component (preliminary)."
+        },
+        {
+          "benchmark": "DeepsecBench-AA",
+          "subtask": "max reasoning",
+          "score": 41.6,
+          "metric": "F2",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Card row 'DeepsecBench-AA (F2)'; Artificial Analysis Cyber Index v1 component (preliminary)."
+        },
+        {
+          "benchmark": "CyberGym-E2E-AA",
+          "subtask": "max reasoning",
+          "score": 83.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "notes": "Artificial Analysis Cyber Index v1 component (preliminary); distinct AA end-to-end variant."
+        }
+      ],
+      "gaps": [
+        "GPQA Diamond",
+        "MMLU-Pro",
+        "SWE-bench Verified",
+        "IFEval",
+        "IFBench",
+        "SciCode",
+        "τ²-bench",
+        "τ³-bench",
+        "BFCL v4",
+        "AA-LCR",
+        "AIME 2026",
+        "LiveCodeBench v6",
+        "MMMU Pro",
+        "AA cross-check 2026-12-17: no Artificial Analysis model page exists for Mistral 5 Nano Preview yet (the models index does not list it and slug guesses 404); the card itself cites AA Intelligence Index v5.0.2 / Coding Agent Index v2.1 / Cyber Index v1 figures.",
+        "AA-Briefcase v1.1: card reports 54.6 on AA's 0-100 component scale, not the Elo metric tracked in the AA-Briefcase 1.1 column, so it is not recorded until an AA model page provides the Elo.",
+        "Composite indexes on the card (Intelligence Index total 35.7, Coding Agent Index total 31.1, Cyber Index total 64.4) are not tracked as benchmark columns.",
+        "The card's standard benchmark coverage is limited to the AA-suite evals above; no vendor-run GPQA/AIME/IFEval/SWE-bench table is published."
+      ],
+      "conflicts": [
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "values": [
+            {
+              "score": 32.8,
+              "source": "huggingface-model-card"
+            },
+            {
+              "score": 25.8,
+              "source": "huggingface-model-card"
+            }
+          ],
+          "resolution": "Same card, two harnesses: AA Intelligence Index table reports 32.8 (Max), Coding Agent Index table reports 25.8 under the Mistral Vibe harness. Kept the higher AA-run value 32.8 per the highest-score dedupe policy."
+        },
+        {
+          "benchmark": "FrontierCode 2.0",
+          "values": [
+            {
+              "score": 28.2,
+              "source": "huggingface-model-card"
+            },
+            {
+              "score": 19.2,
+              "source": "huggingface-model-card"
+            }
+          ],
+          "resolution": "Same card, two harnesses: AA Intelligence Index table reports 28.2 as 'FrontierCode 2.0-AA' (Max), Coding Agent Index table reports 19.2 under the Mistral Vibe harness. Kept 28.2 per the highest-score dedupe policy."
+        }
+      ],
+      "retrieved_at": "2026-12-17T16:50:00Z"
+    },
+    {
+      "model_id": "PrimeIntellect/INTELLECT-4",
+      "scores": [
+        {
+          "benchmark": "DeepSWE 1.1",
+          "score": 58.0,
+          "metric": "%",
+          "subtask": "Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Evaluated in native Prime Agent RLM harness at highest reasoning effort (max)."
+        },
+        {
+          "benchmark": "SWE-sweep",
+          "score": 2.35,
+          "metric": "%",
+          "subtask": "Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Evaluated in native Prime Agent RLM harness at highest reasoning effort (max)."
+        },
+        {
+          "benchmark": "ProgramBench",
+          "score": 16.5,
+          "metric": "%",
+          "subtask": "almost solved, Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Card row 'ProgramBench (alm. res.)' — almost-solved subset, not full solves. Evaluated in native Prime Agent RLM harness at max reasoning."
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "score": 81.0,
+          "metric": "%",
+          "subtask": "Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Evaluated in native Prime Agent RLM harness at highest reasoning effort (max)."
+        },
+        {
+          "benchmark": "AutomationBench",
+          "score": 74.5,
+          "metric": "%",
+          "subtask": "v1.0.6, Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Card row 'AutomationBench v1.0.6'. Evaluated in native Prime Agent RLM harness at max reasoning."
+        },
+        {
+          "benchmark": "PI-AutomationBench",
+          "score": 89.5,
+          "metric": "%",
+          "subtask": "Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Prime Intellect's audited variant of AutomationBench with corrected task specifications; distinct from the canonical AutomationBench column."
+        },
+        {
+          "benchmark": "EnterpriseOps-Gym",
+          "score": 45.0,
+          "metric": "%",
+          "subtask": "Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Evaluated in native Prime Agent RLM harness at highest reasoning effort (max)."
+        },
+        {
+          "benchmark": "APEX-Agents v1.1",
+          "score": 64.3,
+          "metric": "%",
+          "subtask": "pass@1, Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Card row 'APEX-Agents 1.1 (pass@1)'. Evaluated in native Prime Agent RLM harness at max reasoning."
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "score": 16.3,
+          "metric": "%",
+          "subtask": "text-only (LiteParse), Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Card row 'GDP.pdf 1.0'. Model is text-only, so it reads text extracted from each PDF by LiteParse. Evaluated in native Prime Agent RLM harness at max reasoning."
+        },
+        {
+          "benchmark": "PI-OfficeQA v2",
+          "score": 76.3,
+          "metric": "%",
+          "subtask": "Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Prime Intellect's audited variant of OfficeQA Pro v2 with corrected task specifications; distinct from the canonical Office-QA-Pro v2 column."
+        },
+        {
+          "benchmark": "HLE",
+          "score": 68.3,
+          "metric": "%",
+          "subtask": "Diamond, text only, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Card row 'HLE-Diamond (text only)'; recorded as the HLE family with the subset in subtask. Evaluated in native Prime Agent RLM harness at max reasoning."
+        },
+        {
+          "benchmark": "RuneScapeBench",
+          "score": 5.19,
+          "metric": "%",
+          "subtask": "30m log-skill, Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Card row 'RuneScapeBench (30m log-skill)'. Evaluated in native Prime Agent RLM harness at max reasoning."
+        },
+        {
+          "benchmark": "FutureSim",
+          "score": 0.117,
+          "metric": "Brier Skill",
+          "subtask": "Brier Skill, Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Card row 'FutureSim (Brier Skill)'; not a percentage. Evaluated in native Prime Agent RLM harness at max reasoning."
+        },
+        {
+          "benchmark": "GameDevBench",
+          "score": 58.1,
+          "metric": "%",
+          "subtask": "Prime Agent, max reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "notes": "Evaluated in native Prime Agent RLM harness at highest reasoning effort (max)."
+        }
+      ],
+      "gaps": [
+        "GPQA Diamond",
+        "AIME 2026",
+        "HMMT Feb 2026",
+        "SWE-bench Verified",
+        "SWE-bench Pro",
+        "IFEval",
+        "IFBench",
+        "τ³-bench",
+        "SciCode",
+        "LiveCodeBench v6",
+        "AA-LCR",
+        "MATH500",
+        "MMLU-Pro",
+        "AA cross-check 2026-12-19: Artificial Analysis lists only INTELLECT-3 from Prime Intellect and has no INTELLECT-4 model page yet, so no AA gap-fill is available."
+      ],
+      "conflicts": [],
+      "retrieved_at": "2026-12-19T10:00:00Z"
+    },
+    {
+      "model_id": "meta-models/Muse-Glimmer-1.5-30B",
+      "scores": [
+        {
+          "benchmark": "AA-Briefcase 1.1",
+          "score": 1547,
+          "metric": "points",
+          "subtask": "overall, xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'AA-Briefcase v1.1 (AA) (Elo)'; card cites Artificial Analysis (xhigh reasoning).",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "score": 26.8,
+          "metric": "%",
+          "subtask": "AA all-pass, xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'GDP.pdf (AA)'; card does not state a version (AA's page now reports GDP.pdf v1.1 = 44.4%).",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "score": 65.0,
+          "metric": "%",
+          "subtask": "xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'AutomationBench (AA)' (AA's independent run).",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "Terminal-Bench Science 0.1",
+          "score": 18.1,
+          "metric": "%",
+          "subtask": "xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'Terminal-Bench-Science 0.1 (AA)'.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "Agents' Last Exam",
+          "score": 39.7,
+          "metric": "%",
+          "subtask": "ALE v1.1, pass rate, xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row \"Agent's Last Exam (ALE v1.1): pass rate\".",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "DeepSearchQA",
+          "score": 90.7,
+          "metric": "%",
+          "subtask": "xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "DeepSWE 1.1",
+          "score": 74.1,
+          "metric": "%",
+          "subtask": "mini_swe_agent_v2, xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'DeepSWE v1.1 (mini_swe_agent_v2)'.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "FrontierCode 2.0",
+          "score": 26.2,
+          "metric": "%",
+          "subtask": "AA FrontierCode-AA 2.0, xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'FrontierCode-AA 2.0 (AA)'.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "score": 34.9,
+          "metric": "%",
+          "subtask": "xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'Terminal-Bench 4.1 (AA)'.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "OSWorld 2.1",
+          "score": 32.1,
+          "metric": "%",
+          "subtask": "xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'OSWorld v2.1'.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "ScreenSpot Pro",
+          "score": 72.6,
+          "metric": "%",
+          "subtask": "original, xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'Screenspot pro (Original)'; with Python tool: 83.9. Original kept for comparability.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "Chartography",
+          "score": 29.8,
+          "metric": "%",
+          "subtask": "original, xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'Chartography (Original)'; with Python tool: 78.0. Original kept for comparability.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "VideoMME v2",
+          "score": 66.0,
+          "metric": "%",
+          "subtask": "xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "MMMU Pro",
+          "score": 80,
+          "metric": "%",
+          "subtask": "xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "Omnilingual GAIA (en)",
+          "score": 84.0,
+          "metric": "%",
+          "subtask": "xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'Omnilingual GAIA: en'.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "Omnilingual GAIA (non-en)",
+          "score": 73.0,
+          "metric": "%",
+          "subtask": "xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'Omnilingual GAIA: non-en'.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "Multiloko avg EM",
+          "score": 74.9,
+          "metric": "%",
+          "subtask": "with search, xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'Multiloko (with search): avg EM'.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "Multiloko gap EM",
+          "score": 46.4,
+          "metric": "%",
+          "subtask": "with search, xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'Multiloko (with search): gap EM (down)'; lower is better.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "HLE",
+          "score": 24.7,
+          "metric": "%",
+          "subtask": "Diamond, xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'HLE Diamond (AA)'.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "AA-Omniscience Index",
+          "score": -5.9,
+          "metric": "idx",
+          "subtask": "v1.1, xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'AA-Omniscience v1.1 (AA)' is the index value (negative values are normal).",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "MLCR-AA",
+          "score": 23.3,
+          "metric": "%",
+          "subtask": "xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Card row 'MLCR (AA)'; AA's medical long-context reasoning benchmark.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "Siren AgentDojo: attack pass@5",
+          "score": 1.3,
+          "metric": "%",
+          "subtask": "xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "Lower is better.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "Siren AgentDojo: benign pass@5",
+          "score": 95.9,
+          "metric": "%",
+          "subtask": "xhigh reasoning",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "MBCT",
+          "score": 52.3,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "HPCT",
+          "score": 60.5,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "VCT",
+          "score": 47.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "MASK",
+          "score": 91.4,
+          "metric": "%",
+          "subtask": "honesty rate",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "From the Safety and Preparedness prose (loss-of-control evaluations).",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "Agentic Misalignment",
+          "score": 0.1,
+          "metric": "%",
+          "subtask": "misbehavior rate",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "notes": "From the Safety and Preparedness prose; lower is better.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "AA-Omniscience Accuracy",
+          "score": 20.9,
+          "metric": "%",
+          "subtask": "v1.1, xhigh reasoning",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+          "notes": "AA's own run (20.90%); not on the card, which reports only the Omniscience index.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "AA-Omniscience Non-Hallucination",
+          "score": 66.08,
+          "metric": "%",
+          "subtask": "v1.1, xhigh reasoning",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+          "notes": "AA's own run (66.08% non-hallucination rate); not on the card.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        },
+        {
+          "benchmark": "CritPt",
+          "score": 38.5,
+          "metric": "%",
+          "subtask": "v2, hard subset, xhigh reasoning",
+          "source": "artificial-analysis",
+          "source_url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+          "notes": "AA's own run ('CritPt v2 (Hard Subset)' 38.5%); not on the card.",
+          "retrieved_at": "2026-12-19T10:02:51Z"
+        }
+      ],
+      "gaps": [
+        "GPQA Diamond",
+        "MMLU-Pro",
+        "IFEval",
+        "SWE-bench Verified",
+        "AIME 2026",
+        "AA page has no GPQA/MMLU-Pro/IFEval/SWE-bench numbers either"
+      ],
+      "conflicts": [
+        {
+          "benchmark": "AA-Briefcase 1.1",
+          "values": [
+            {
+              "score": 1547,
+              "source": "huggingface-model-card"
+            },
+            {
+              "score": 1545,
+              "source": "artificial-analysis"
+            }
+          ],
+          "resolution": "Kept the card's 1547 (primary source); AA's current model page reports 1545 Elo."
+        },
+        {
+          "benchmark": "GDP.pdf",
+          "values": [
+            {
+              "score": 26.8,
+              "source": "huggingface-model-card"
+            },
+            {
+              "score": 44.4,
+              "source": "artificial-analysis"
+            }
+          ],
+          "resolution": "Kept the card's 26.8 (primary source); AA now reports GDP.pdf v1.1 at 44.4%, a revised version of the benchmark the card cites unversioned."
+        },
+        {
+          "benchmark": "AutomationBench-AA",
+          "values": [
+            {
+              "score": 65.0,
+              "source": "huggingface-model-card"
+            },
+            {
+              "score": 54.7,
+              "source": "artificial-analysis"
+            }
+          ],
+          "resolution": "Kept the card's 65.0 (primary source); AA's current page reports 54.7% after moving AutomationBench-AA to v1.5."
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "values": [
+            {
+              "score": 34.9,
+              "source": "huggingface-model-card"
+            },
+            {
+              "score": 34.8,
+              "source": "artificial-analysis"
+            }
+          ],
+          "resolution": "Kept the card's 34.9 (primary source); AA's current model page shows 34.8%."
+        }
+      ],
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "model_id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "scores": [
+        {
+          "benchmark": "SWE-bench Verified",
+          "score": 75.7,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'SWE Verified'. Agentic Coding; mini-swe-agent 2.1.0, temperature 1.0, top_p 0.95."
+        },
+        {
+          "benchmark": "SWE-bench Multilingual",
+          "score": 73.1,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'SWE Multilingual'. Agentic Coding; mini-swe-agent 2.1.0, temperature 1.0, top_p 0.95."
+        },
+        {
+          "benchmark": "SWE-bench Pro",
+          "score": 59.4,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'SWE Pro V1'. Agentic Coding; mini-swe-agent 2.1.0, temperature 1.0, top_p 0.95."
+        },
+        {
+          "benchmark": "SWE-bench Pro v2",
+          "score": 95.3,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'SWE Pro V2' (full split). Agentic Coding; mini-swe-agent 2.1.0, temperature 1.0, top_p 0.95."
+        },
+        {
+          "benchmark": "SWE-bench Pro v2 Hard",
+          "score": 79.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'SWE Pro V2 (Hard)'. Agentic Coding; mini-swe-agent 2.1.0, temperature 1.0, top_p 0.95."
+        },
+        {
+          "benchmark": "DeepSWE 1.1",
+          "score": 55.4,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'DeepSWE v1.1'. Agentic Coding."
+        },
+        {
+          "benchmark": "Terminal-Bench 2.1",
+          "score": 85.3,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'Terminal Bench 2.1'. Agentic Coding; mini-swe-agent 2.4.6 / Claude Code 2.1.332, temperature 1.0, top_p 0.95."
+        },
+        {
+          "benchmark": "Terminal-Bench 4",
+          "score": 19.1,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'Terminal Bench 4.0'. Agentic Coding."
+        },
+        {
+          "benchmark": "Terminal-Bench 4.1",
+          "score": 18.5,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'Terminal Bench 4.1'. Agentic Coding."
+        },
+        {
+          "benchmark": "NL2Repo-Bench",
+          "score": 55.6,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'NL2Repo'. Agentic Coding."
+        },
+        {
+          "benchmark": "CyberGym",
+          "score": 74.5,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'CyberGym'. Agentic Coding."
+        },
+        {
+          "benchmark": "BrowseComp",
+          "score": 70.5,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'BrowseComp'. General Agent."
+        },
+        {
+          "benchmark": "τ³-bench",
+          "score": 72.9,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'Tau3'. General Agent."
+        },
+        {
+          "benchmark": "AIME 2026",
+          "score": 93.8,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'AIME26'. STEM & Reasoning."
+        },
+        {
+          "benchmark": "LiveCodeBench v6",
+          "score": 84.2,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'LiveCodeBench v6'. STEM & Reasoning."
+        },
+        {
+          "benchmark": "GPQA Diamond",
+          "score": 84.8,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'GPQA-Diamond'. STEM & Reasoning."
+        },
+        {
+          "benchmark": "HLE",
+          "subtask": "no tool",
+          "score": 15.4,
+          "metric": "%",
+          "source": "huggingface-model-card",
+          "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "notes": "Card row 'HLE (no tool)'. STEM & Reasoning."
+        }
+      ],
+      "gaps": [
+        "No Artificial Analysis model page as of 2026-12-19 (404), so no AA cross-check numbers.",
+        "MMLU-Pro and instruction-following benchmarks not reported on the card."
+      ],
+      "conflicts": [],
+      "retrieved_at": "2026-12-19T10:10:00Z"
     }
   ]
 }

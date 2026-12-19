@@ -36,10 +36,10 @@
       "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
     },
     {
-      "benchmark": "SWE-bench Pro v2",
+      "benchmark": "SWE-bench Pro v2 Hard",
       "score": 77.9,
       "metric": "%",
-      "subtask": "Hard, mini-swe-agent v2.4.6",
+      "subtask": "mini-swe-agent v2.4.6",
       "source": "huggingface-model-card",
       "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
       "notes": "Card row 'SWEBench Pro v2 (Hard)'; v2 is a different release from the unversioned SWE-bench Pro column, so it stays separate."

@@ -57,6 +57,7 @@ BENCH_FAMILY = {
     "DeepSWE 1.1": "DeepSWE",
     "MRCR v2": "MRCR",
     "SWE-bench Pro v2": "SWE-bench Pro",
+    "SWE-bench Pro v2 Hard": "SWE-bench Pro",
     # τ-bench family: τ²-bench (text: retail/airline/telecom) and τ³-bench
     # (knowledge retrieval, banking) are successive releases — keep them adjacent.
     "τ²-bench": "τ-bench",

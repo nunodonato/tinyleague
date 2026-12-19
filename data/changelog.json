@@ -1,5 +1,13 @@
 [
   {
+    "date": "19 Dec 2026",
+    "text": "Added INTELLECT-4 (284B MoE), Muse-Glimmer-1.5-30B (30B dense), and Nemotron-Labs-Cascade-3-30B-A3B (30B MoE)."
+  },
+  {
+    "date": "17 Dec 2026",
+    "text": "Added mistralai/NemoChonk-Nano-95B-A7B-Preview (95B MoE, 6.7B active, vision, hybrid attention)."
+  },
+  {
     "date": "10 Dec 2026",
     "text": "Added Zyphra/ZAYA1.5-8B-Diffusion (self-speculative diffusion MoE, 1.3B active)."
   },

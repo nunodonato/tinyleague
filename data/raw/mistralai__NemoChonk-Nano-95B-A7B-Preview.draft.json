@@ -1,0 +1,241 @@
+{
+  "model_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "display_name": "NemoChonk-Nano-95B-A7B-Preview",
+  "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "retrieved_at": "2026-12-17T16:44:08Z",
+  "html_tables": [],
+  "markdown_tables": [
+    [
+      [
+        "Specification",
+        "Value"
+      ],
+      [
+        "Total parameters",
+        "95.2B"
+      ],
+      [
+        "Active parameters",
+        "6.7B"
+      ],
+      [
+        "Context window",
+        "1M tokens"
+      ],
+      [
+        "Precision",
+        "MXFP4"
+      ],
+      [
+        "Required hardware",
+        "1x H100 or 1x H200 (FP8)"
+      ],
+      [
+        "Tokenizer",
+        "n4-v6 (~262k vocabulary)"
+      ],
+      [
+        "Modalities",
+        "Text and image input, text output"
+      ],
+      [
+        "Reasoning effort",
+        "Low / High / Max (default: High)"
+      ],
+      [
+        "License",
+        "Mistral 5 Ecosystem Open-Weight License"
+      ]
+    ],
+    [
+      [
+        "Effort",
+        "Characteristics"
+      ],
+      [
+        "Low",
+        "Fastest responses, suited to simple and well-defined tasks"
+      ],
+      [
+        "High (default)",
+        "Balances response time and accuracy for most workloads"
+      ],
+      [
+        "Max",
+        "Most thorough reasoning, suited to complex multi-step task"
+      ]
+    ],
+    [
+      [
+        "Benchmark",
+        "Mistral 5 Nano Preview (Max)<br>95.2B total, 6.7B active",
+        "Inkling 2 Small<br>594B total, 17B active",
+        "Qwen4 35B A3B (xhigh)<br>35B total, 3B active",
+        "Qwen3.8-Flash-Next<br>125B total, 6B active"
+      ],
+      [
+        "**Intelligence Index total**",
+        "**35.7**",
+        "30.7",
+        "24.7",
+        "28.2"
+      ],
+      [
+        "AA-Briefcase v1.1",
+        "**54.6**",
+        "51.4",
+        "49.4",
+        "53.2"
+      ],
+      [
+        "AutomationBench-AA",
+        "**70.2**",
+        "45.6",
+        "57.9",
+        "55.9"
+      ],
+      [
+        "GDP.pdf",
+        "23.6",
+        "**25.2**",
+        "15.6",
+        "15.6"
+      ],
+      [
+        "FrontierCode 2.0-AA",
+        "**28.2**",
+        "25.4",
+        "16.1",
+        "27.1"
+      ],
+      [
+        "Terminal-Bench 4.1",
+        "**32.8**",
+        "13.6",
+        "21.2",
+        "24.2"
+      ],
+      [
+        "Terminal-Bench-Science 0.1",
+        "**18.1**",
+        "5.7",
+        "5.2",
+        "7.1"
+      ],
+      [
+        "CritPt v2 Hard",
+        "**40.0**",
+        "35.0",
+        "13.5",
+        "24.5"
+      ],
+      [
+        "AA-Omniscience v1.1 Accuracy",
+        "19.7",
+        "**33.8**",
+        "18.9",
+        "23.5"
+      ],
+      [
+        "AA-Omniscience v1.1 Non-hallucination",
+        "**82.4**",
+        "73.3",
+        "79.6",
+        "53.2"
+      ],
+      [
+        "HLE-Diamond",
+        "24.6",
+        "**28.7**",
+        "11.1",
+        "16.3"
+      ]
+    ],
+    [
+      [
+        "Benchmark",
+        "Mistral 5 Nano Preview (Max)<br>95.2B total, 6.7B active<br>Mistral Vibe",
+        "GLM-5.3-Flash (Max)<br>320B total, 18B active<br>Mistral Vibe",
+        "Inkling 2 Small<br>594B total, 17B active",
+        "Qwen4 35B A3B (xhigh)<br>35B total, 3B active",
+        "Qwen3.8-Flash-Next<br>125B total, 6B active"
+      ],
+      [
+        "**Coding Agent Index total**",
+        "31.1",
+        "**36.8**",
+        "–",
+        "–",
+        "–"
+      ],
+      [
+        "Terminal-Bench 4.1",
+        "25.8",
+        "**34.3**",
+        "–",
+        "–",
+        "–"
+      ],
+      [
+        "SWE-Atlas-QnA-AA",
+        "48.4",
+        "**57.3**",
+        "–",
+        "–",
+        "–"
+      ],
+      [
+        "FrontierCode 2.0",
+        "**19.2**",
+        "18.8",
+        "–",
+        "–",
+        "–"
+      ]
+    ],
+    [
+      [
+        "Benchmark",
+        "Mistral 5 Nano Preview<br>95.2B total, 6.7B active",
+        "GLM-5.3-Flash (Max)<br>320B total, 18B active",
+        "Inkling 2 Small<br>594B total, 17B active",
+        "Qwen4 35B A3B (xhigh)<br>35B total, 3B active",
+        "Qwen3.8-Flash-Next<br>125B total, 6B active"
+      ],
+      [
+        "**Cyber Index total**",
+        "**64.4**",
+        "49.9",
+        "–",
+        "–",
+        "–"
+      ],
+      [
+        "CWE-Bench-AA",
+        "**68.3**",
+        "55.8",
+        "–",
+        "–",
+        "–"
+      ],
+      [
+        "DeepsecBench-AA (F2)",
+        "**41.6**",
+        "19.9",
+        "–",
+        "–",
+        "–"
+      ],
+      [
+        "CyberGym-E2E-AA",
+        "**83.2**",
+        "74.0",
+        "–",
+        "–",
+        "–"
+      ]
+    ]
+  ],
+  "sections": [],
+  "raw_chars": 15221
+}

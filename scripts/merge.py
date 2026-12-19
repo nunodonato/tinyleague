@@ -142,6 +142,16 @@ CANON_BENCH = {
     "DeepResearch-Bench2": "DeepResearch Bench II",
     "DeepResearch-Bench-2": "DeepResearch Bench II",
     "SWE-Bench Pro": "SWE-bench Pro",
+    "SWE Verified": "SWE-bench Verified",
+    "SWE Multilingual": "SWE-bench Multilingual",
+    "SWE Pro V1": "SWE-bench Pro",
+    "SWE Pro V2": "SWE-bench Pro v2",
+    "SWE Pro V2 (Hard)": "SWE-bench Pro v2 Hard",
+    "Terminal Bench 2.1": "Terminal-Bench 2.1",
+    "Terminal Bench 4.0": "Terminal-Bench 4",
+    "Terminal Bench 4.1": "Terminal-Bench 4.1",
+    "GPQA-Diamond": "GPQA Diamond",
+    "HLE (no tool)": "HLE",
     "Scicode": "SciCode",
     "Automation Bench": "AutomationBench",
     # v1.0.6 is the only public AutomationBench release, so the versioned spelling is
@@ -158,6 +168,15 @@ CANON_BENCH = {
     "EnterpriseOpsGym": "EnterpriseOps-Gym",
     "JobBench Easy": "JobBench-easy",
     "Workspace-Bench Lite": "WorkspaceBench Lite",
+    # Mistral 5 cards cite Artificial Analysis index components with an -AA suffix
+    # or version prefix.
+    "AA-Briefcase v1.1": "AA-Briefcase 1.1",
+    "FrontierCode 2.0-AA": "FrontierCode 2.0",
+    "Terminal-Bench-Science 0.1": "Terminal-Bench Science 0.1",
+    "CritPt v2 Hard": "CritPt",
+    "AA-Omniscience v1.1 Accuracy": "AA-Omniscience Accuracy",
+    "AA-Omniscience v1.1 Non-hallucination": "AA-Omniscience Non-Hallucination",
+    "SWE-Atlas-QnA-AA": "SWE Atlas",
 }
 
 

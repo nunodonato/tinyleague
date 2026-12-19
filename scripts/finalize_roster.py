@@ -71,20 +71,23 @@ def modalities(tags, arch, name):
         mods.append("audio")
     return mods
 
+def _raw_text(cid, filename):
+    for branch in ("main", "master"):
+        try:
+            r = requests.get(f"{RAW}/{cid}/raw/{branch}/{filename}", timeout=25,
+                             headers={"User-Agent": "aibench/0.1"})
+            if r.status_code == 200 and len(r.text) < 4_000_000:
+                return r.text
+        except Exception:
+            pass
+    return None
+
+
 def raw_config(cid):
     """Fetch the repo's real config.json (the API `config` field omits nested
     sub-configs like vision_config, so the raw file is the authoritative vision
     signal — see AGENTS.md). Returns {} when absent/unparsable/too large."""
-    txt = None
-    for branch in ("main", "master"):
-        try:
-            r = requests.get(f"{RAW}/{cid}/raw/{branch}/config.json", timeout=25,
-                             headers={"User-Agent": "aibench/0.1"})
-            if r.status_code == 200 and len(r.text) < 2_000_000:
-                txt = r.text
-                break
-        except Exception:
-            pass
+    txt = _raw_text(cid, "config.json")
     if not txt:
         return {}
     try:
@@ -92,6 +95,34 @@ def raw_config(cid):
         return parsed if isinstance(parsed, dict) else {}
     except Exception:
         return {}
+
+
+def raw_params(cid):
+    """Mistral repos ship params.json instead of config.json. Returns {} if absent."""
+    txt = _raw_text(cid, "params.json")
+    if not txt:
+        return {}
+    try:
+        parsed = json.loads(txt)
+        return parsed if isinstance(parsed, dict) else {}
+    except Exception:
+        return {}
+
+
+def card_total_params(cid):
+    """Vendor-stated total parameters (in billions) parsed from the model card."""
+    txt = _raw_text(cid, "README.md") or ""
+    import re as _re
+    patterns = (
+        r"Total\s+parameters\s*\|\s*([0-9]+(?:\.[0-9]+)?)\s*B\b",
+        r"\|\s*Total parameters\s*\|\s*([0-9]+(?:\.[0-9]+)?)B",
+        r"\b([0-9]+(?:\.[0-9]+)?)B\s+total\s+parameters\b",
+    )
+    for pat in patterns:
+        m = _re.search(pat, txt, _re.I)
+        if m:
+            return float(m.group(1))
+    return None
 
 
 def build(cid, family, must_include, note):
@@ -103,12 +134,26 @@ def build(cid, family, must_include, note):
     tags = d.get("tags") or []
     arch = (cfg.get("architectures") or [None])[0]
     total = (d.get("safetensors") or {}).get("total")
-    if not isinstance(total, int) or total <= 0:
-        print(f"  !! {cid}: no safetensors total in HF metadata "
-              f"(gated/partial upload?) — cannot verify params", file=sys.stderr)
-        return None
-    b = round(total / 1e9, 1)
-    ne = cfg.get("num_experts"); nea = cfg.get("num_experts_per_tok")
+    params = raw_params(cid)
+    file_cfg = raw_config(cid)
+    params_backed = False
+    if not cfg and params:
+        # Mistral-style repos store their architecture in params.json.
+        cfg = params
+        params_backed = True
+    if isinstance(total, int) and total > 0:
+        b = round(total / 1e9, 1)
+    else:
+        card_b = card_total_params(cid) if params_backed else None
+        if card_b is None:
+            print(f"  !! {cid}: no safetensors total in HF metadata "
+                  f"(gated/partial upload?) — cannot verify params", file=sys.stderr)
+            return None
+        # HF doesn't expose a safetensors total for Mistral params.json repos
+        # (MXFP4 consolidated shards); fall back to the vendor-stated card total.
+        b = round(card_b, 1)
+    ne = cfg.get("num_experts") or (cfg.get("moe") or {}).get("num_experts")
+    nea = cfg.get("num_experts_per_tok") or (cfg.get("moe") or {}).get("num_experts_per_tok")
     name = cid.split("/")[-1]
     # MoE if config says so, or arch class says Moe, or name uses the -A<n>B active-param
     # convention, or it is a known-MoE flagship whose HF config omits num_experts.
@@ -126,14 +171,21 @@ def build(cid, family, must_include, note):
     # vision support: authoritative signal is a vision tower in the repo's real
     # config.json (the API `config` omits vision_config — verified empirically);
     # API config and the modality name-heuristic are fallbacks.
-    file_cfg = raw_config(cid)
-    supports_vision = (bool(file_cfg.get("vision_config")) or bool(cfg.get("vision_config"))
-                       or ("vision" in arch_obj["modalities"]))
+    vision_tower = bool(file_cfg.get("vision_config")) or bool(cfg.get("vision_config"))
+    if cfg.get("vision_encoder"):
+        vision_tower = True
+        if "vision" not in arch_obj["modalities"]:
+            arch_obj["modalities"].append("vision")
+    supports_vision = (vision_tower or ("vision" in arch_obj["modalities"]))
     lic = card.get("license") or next((x.replace("license:", "") for x in tags if str(x).startswith("license:")), None)
     if lic: arch_obj["license"] = lic
     note_field = f"{b:.0f}B total MoE (A{nea}B active)" if (is_moe and nea) else (f"{b:.0f}B total MoE" if is_moe else f"{b:.1f}B dense")
     likes = d.get("likes") or 0
     created = (d.get("createdAt") or "")[:10]
+    evidence = (f"owned by {cid.split('/')[0]} org; {b:.1f}B total from vendor model card "
+                f"(MXFP4 consolidated shards, no HF safetensors total); {likes} likes; created {created}"
+                if params_backed else
+                f"owned by {cid.split('/')[0]} org; {b:.0f}B safetensors (non-quant); {likes} likes; created {created}")
     obj = {
         "model_id": cid,
         "display_name": cid.split("/")[-1],
@@ -147,7 +199,7 @@ def build(cid, family, must_include, note):
         "hf_url": f"https://huggingface.co/{cid}",
         "likes": likes,
         "is_official": cid.split("/")[0] not in NON_OFFICIAL_ORGS,
-        "officiality_evidence": f"owned by {cid.split('/')[0]} org; {b:.0f}B safetensors (non-quant); {likes} likes; created {created}",
+        "officiality_evidence": evidence,
         "current_version": True,
         "notes": note,
     }

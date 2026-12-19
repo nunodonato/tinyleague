@@ -1,0 +1,148 @@
+{
+  "model_id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "scores": [
+    {
+      "benchmark": "SWE-bench Verified",
+      "score": 75.7,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'SWE Verified'. Agentic Coding; mini-swe-agent 2.1.0, temperature 1.0, top_p 0.95."
+    },
+    {
+      "benchmark": "SWE-bench Multilingual",
+      "score": 73.1,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'SWE Multilingual'. Agentic Coding; mini-swe-agent 2.1.0, temperature 1.0, top_p 0.95."
+    },
+    {
+      "benchmark": "SWE-bench Pro",
+      "score": 59.4,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'SWE Pro V1'. Agentic Coding; mini-swe-agent 2.1.0, temperature 1.0, top_p 0.95."
+    },
+    {
+      "benchmark": "SWE-bench Pro v2",
+      "score": 95.3,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'SWE Pro V2' (full split). Agentic Coding; mini-swe-agent 2.1.0, temperature 1.0, top_p 0.95."
+    },
+    {
+      "benchmark": "SWE-bench Pro v2 Hard",
+      "score": 79.2,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'SWE Pro V2 (Hard)'. Agentic Coding; mini-swe-agent 2.1.0, temperature 1.0, top_p 0.95."
+    },
+    {
+      "benchmark": "DeepSWE 1.1",
+      "score": 55.4,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'DeepSWE v1.1'. Agentic Coding."
+    },
+    {
+      "benchmark": "Terminal-Bench 2.1",
+      "score": 85.3,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'Terminal Bench 2.1'. Agentic Coding; mini-swe-agent 2.4.6 / Claude Code 2.1.332, temperature 1.0, top_p 0.95."
+    },
+    {
+      "benchmark": "Terminal-Bench 4",
+      "score": 19.1,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'Terminal Bench 4.0'. Agentic Coding."
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "score": 18.5,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'Terminal Bench 4.1'. Agentic Coding."
+    },
+    {
+      "benchmark": "NL2Repo-Bench",
+      "score": 55.6,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'NL2Repo'. Agentic Coding."
+    },
+    {
+      "benchmark": "CyberGym",
+      "score": 74.5,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'CyberGym'. Agentic Coding."
+    },
+    {
+      "benchmark": "BrowseComp",
+      "score": 70.5,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'BrowseComp'. General Agent."
+    },
+    {
+      "benchmark": "τ³-bench",
+      "score": 72.9,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'Tau3'. General Agent."
+    },
+    {
+      "benchmark": "AIME 2026",
+      "score": 93.8,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'AIME26'. STEM & Reasoning."
+    },
+    {
+      "benchmark": "LiveCodeBench v6",
+      "score": 84.2,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'LiveCodeBench v6'. STEM & Reasoning."
+    },
+    {
+      "benchmark": "GPQA Diamond",
+      "score": 84.8,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'GPQA-Diamond'. STEM & Reasoning."
+    },
+    {
+      "benchmark": "HLE",
+      "subtask": "no tool",
+      "score": 15.4,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "notes": "Card row 'HLE (no tool)'. STEM & Reasoning."
+    }
+  ],
+  "gaps": [
+    "No Artificial Analysis model page as of 2026-12-19 (404), so no AA cross-check numbers.",
+    "MMLU-Pro and instruction-following benchmarks not reported on the card."
+  ],
+  "conflicts": [],
+  "retrieved_at": "2026-12-19T10:10:00Z"
+}

@@ -1,0 +1,372 @@
+{
+  "model_id": "meta-models/Muse-Glimmer-1.5-30B",
+  "scores": [
+    {
+      "benchmark": "AA-Briefcase 1.1",
+      "score": 1547,
+      "metric": "points",
+      "subtask": "overall, xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'AA-Briefcase v1.1 (AA) (Elo)'; card cites Artificial Analysis (xhigh reasoning).",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "GDP.pdf",
+      "score": 26.8,
+      "metric": "%",
+      "subtask": "AA all-pass, xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'GDP.pdf (AA)'; card does not state a version (AA's page now reports GDP.pdf v1.1 = 44.4%).",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "AutomationBench-AA",
+      "score": 65.0,
+      "metric": "%",
+      "subtask": "xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'AutomationBench (AA)' (AA's independent run).",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "Terminal-Bench Science 0.1",
+      "score": 18.1,
+      "metric": "%",
+      "subtask": "xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'Terminal-Bench-Science 0.1 (AA)'.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "Agents' Last Exam",
+      "score": 39.7,
+      "metric": "%",
+      "subtask": "ALE v1.1, pass rate, xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row \"Agent's Last Exam (ALE v1.1): pass rate\".",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "DeepSearchQA",
+      "score": 90.7,
+      "metric": "%",
+      "subtask": "xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "DeepSWE 1.1",
+      "score": 74.1,
+      "metric": "%",
+      "subtask": "mini_swe_agent_v2, xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'DeepSWE v1.1 (mini_swe_agent_v2)'.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "FrontierCode 2.0",
+      "score": 26.2,
+      "metric": "%",
+      "subtask": "AA FrontierCode-AA 2.0, xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'FrontierCode-AA 2.0 (AA)'.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "score": 34.9,
+      "metric": "%",
+      "subtask": "xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'Terminal-Bench 4.1 (AA)'.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "OSWorld 2.1",
+      "score": 32.1,
+      "metric": "%",
+      "subtask": "xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'OSWorld v2.1'.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "ScreenSpot Pro",
+      "score": 72.6,
+      "metric": "%",
+      "subtask": "original, xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'Screenspot pro (Original)'; with Python tool: 83.9. Original kept for comparability.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "Chartography",
+      "score": 29.8,
+      "metric": "%",
+      "subtask": "original, xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'Chartography (Original)'; with Python tool: 78.0. Original kept for comparability.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "VideoMME v2",
+      "score": 66.0,
+      "metric": "%",
+      "subtask": "xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "MMMU Pro",
+      "score": 80,
+      "metric": "%",
+      "subtask": "xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "Omnilingual GAIA (en)",
+      "score": 84.0,
+      "metric": "%",
+      "subtask": "xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'Omnilingual GAIA: en'.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "Omnilingual GAIA (non-en)",
+      "score": 73.0,
+      "metric": "%",
+      "subtask": "xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'Omnilingual GAIA: non-en'.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "Multiloko avg EM",
+      "score": 74.9,
+      "metric": "%",
+      "subtask": "with search, xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'Multiloko (with search): avg EM'.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "Multiloko gap EM",
+      "score": 46.4,
+      "metric": "%",
+      "subtask": "with search, xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'Multiloko (with search): gap EM (down)'; lower is better.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "HLE",
+      "score": 24.7,
+      "metric": "%",
+      "subtask": "Diamond, xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'HLE Diamond (AA)'.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "AA-Omniscience Index",
+      "score": -5.9,
+      "metric": "idx",
+      "subtask": "v1.1, xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'AA-Omniscience v1.1 (AA)' is the index value (negative values are normal).",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "MLCR-AA",
+      "score": 23.3,
+      "metric": "%",
+      "subtask": "xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Card row 'MLCR (AA)'; AA's medical long-context reasoning benchmark.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "Siren AgentDojo: attack pass@5",
+      "score": 1.3,
+      "metric": "%",
+      "subtask": "xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "Lower is better.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "Siren AgentDojo: benign pass@5",
+      "score": 95.9,
+      "metric": "%",
+      "subtask": "xhigh reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "MBCT",
+      "score": 52.3,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "HPCT",
+      "score": 60.5,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "VCT",
+      "score": 47.2,
+      "metric": "%",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "MASK",
+      "score": 91.4,
+      "metric": "%",
+      "subtask": "honesty rate",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "From the Safety and Preparedness prose (loss-of-control evaluations).",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "Agentic Misalignment",
+      "score": 0.1,
+      "metric": "%",
+      "subtask": "misbehavior rate",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "notes": "From the Safety and Preparedness prose; lower is better.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "AA-Omniscience Accuracy",
+      "score": 20.9,
+      "metric": "%",
+      "subtask": "v1.1, xhigh reasoning",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+      "notes": "AA's own run (20.90%); not on the card, which reports only the Omniscience index.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "AA-Omniscience Non-Hallucination",
+      "score": 66.08,
+      "metric": "%",
+      "subtask": "v1.1, xhigh reasoning",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+      "notes": "AA's own run (66.08% non-hallucination rate); not on the card.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    },
+    {
+      "benchmark": "CritPt",
+      "score": 38.5,
+      "metric": "%",
+      "subtask": "v2, hard subset, xhigh reasoning",
+      "source": "artificial-analysis",
+      "source_url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+      "notes": "AA's own run ('CritPt v2 (Hard Subset)' 38.5%); not on the card.",
+      "retrieved_at": "2026-12-19T10:02:51Z"
+    }
+  ],
+  "gaps": [
+    "GPQA Diamond",
+    "MMLU-Pro",
+    "IFEval",
+    "SWE-bench Verified",
+    "AIME 2026",
+    "AA page has no GPQA/MMLU-Pro/IFEval/SWE-bench numbers either"
+  ],
+  "conflicts": [
+    {
+      "benchmark": "AA-Briefcase 1.1",
+      "values": [
+        {
+          "score": 1547,
+          "source": "huggingface-model-card"
+        },
+        {
+          "score": 1545,
+          "source": "artificial-analysis"
+        }
+      ],
+      "resolution": "Kept the card's 1547 (primary source); AA's current model page reports 1545 Elo."
+    },
+    {
+      "benchmark": "GDP.pdf",
+      "values": [
+        {
+          "score": 26.8,
+          "source": "huggingface-model-card"
+        },
+        {
+          "score": 44.4,
+          "source": "artificial-analysis"
+        }
+      ],
+      "resolution": "Kept the card's 26.8 (primary source); AA now reports GDP.pdf v1.1 at 44.4%, a revised version of the benchmark the card cites unversioned."
+    },
+    {
+      "benchmark": "AutomationBench-AA",
+      "values": [
+        {
+          "score": 65.0,
+          "source": "huggingface-model-card"
+        },
+        {
+          "score": 54.7,
+          "source": "artificial-analysis"
+        }
+      ],
+      "resolution": "Kept the card's 65.0 (primary source); AA's current page reports 54.7% after moving AutomationBench-AA to v1.5."
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "values": [
+        {
+          "score": 34.9,
+          "source": "huggingface-model-card"
+        },
+        {
+          "score": 34.8,
+          "source": "artificial-analysis"
+        }
+      ],
+      "resolution": "Kept the card's 34.9 (primary source); AA's current model page shows 34.8%."
+    }
+  ],
+  "retrieved_at": "2026-12-19T10:02:51Z"
+}

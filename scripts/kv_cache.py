@@ -122,21 +122,27 @@ def fetch_config(cid, refresh=False):
     sha = r.json().get("sha") if r and r.status_code == 200 else None
 
     cfg = None
-    for ref in ([sha] if sha else []) + ["main", "master"]:
-        rr = get("%s/%s/raw/%s/config.json" % (RAW, cid, ref))
-        if rr is not None and rr.status_code == 200 and len(rr.text) < 4_000_000:
-            try:
-                cfg = json.loads(rr.text)
-                break
-            except ValueError:
-                pass
+    cfg_name = "config.json"
+    refs = ([sha] if sha else []) + ["main", "master"]
+    for filename in ("config.json", "params.json"):
+        for ref in refs:
+            rr = get("%s/%s/raw/%s/%s" % (RAW, cid, ref, filename))
+            if rr is not None and rr.status_code == 200 and len(rr.text) < 4_000_000:
+                try:
+                    cfg = json.loads(rr.text)
+                    cfg_name = filename
+                    break
+                except ValueError:
+                    pass
+        if isinstance(cfg, dict):
+            break
     if not isinstance(cfg, dict):
         return None, sha
 
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"model_id": cid, "revision": sha, "fetched_at":
                    datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                   "source": "%s/%s/raw/%s/config.json" % (RAW, cid, sha or "main"),
+                   "source": "%s/%s/raw/%s/%s" % (RAW, cid, sha or "main", cfg_name),
                    "config": cfg}, f, indent=2, ensure_ascii=False)
         f.write("\n")
     return cfg, sha
@@ -156,6 +162,44 @@ def snapshot_config(cid):
 
 
 # ------------------------------------------------------------- classification
+def is_ml5(c):
+    """Mistral Large 5 / NemoChonk params.json style (hybrid GDP + sparse MQA)."""
+    return isinstance(c, dict) and bool(c.get("hybrid_layer_pattern")) and bool(c.get("gdp"))
+
+
+def normalize_ml5(c):
+    """Map Mistral params.json fields onto the vLLM-native config names used here.
+
+    The checkpoint layer names follow the *sublayer* positions in
+    hybrid_layer_pattern (mixers M=GDP linear, *=full attention; FFN symbols
+    follow their mixer), while the architecture has one block per mixer.
+    `_ml5_sublayers` keeps that mapping for safetensors verification.
+    """
+    if not is_ml5(c):
+        return c
+    pat = c["hybrid_layer_pattern"]
+    mixers = [ch for ch in pat if ch in "M*"]
+    sublayers = [i for i, ch in enumerate(pat) if ch in "M*"]
+    out = dict(c)
+    out["layer_types"] = ["linear_attention" if ch == "M" else "full_attention"
+                          for ch in mixers]
+    out["num_hidden_layers"] = len(out["layer_types"])
+    if c.get("n_heads") is not None:
+        out["num_attention_heads"] = c["n_heads"]
+    if c.get("n_kv_heads") is not None:
+        out["num_key_value_heads"] = c["n_kv_heads"]
+    dsa = c.get("dsa") or {}
+    if dsa.get("topk"):
+        out["index_topk"] = int(dsa["topk"])
+    if dsa.get("n_heads"):
+        out["index_n_heads"] = int(dsa["n_heads"])
+    if dsa.get("fp8_kv_cache"):
+        out["_ml5_fp8_kv_cache"] = True
+    out["_ml5_pattern"] = pat
+    out["_ml5_sublayers"] = sublayers
+    return out
+
+
 def text_cfg(cfg):
     """Unwrap composite configs (VLM wrappers, Nemotron) to the language stack."""
     for key in ("text_config", "llm_config", "language_config"):
@@ -163,7 +207,9 @@ def text_cfg(cfg):
         if isinstance(sub, dict) and any(
                 k in sub for k in ("num_hidden_layers", "layer_types",
                                    "layers_block_type", "hybrid_override_pattern")):
-            return sub
+            return normalize_ml5(sub)
+    if is_ml5(cfg):
+        return normalize_ml5(cfg)
     return cfg
 
 
@@ -531,6 +577,8 @@ def note_for(c, out):
         bits.append("sliding window %d" % out["window"])
     if c.get("kv_cache_qat"):
         bits.append("KV-cache QAT: trained to serve a quantised cache, this figure is BF16")
+    if c.get("_ml5_fp8_kv_cache"):
+        bits.append("checkpoint defaults to an FP8 KV cache; this BF16 figure is 2x that")
     cfg_ctx = c.get("max_position_embeddings") or c.get("max_seq_len")
     if out.get("native_ctx_source") == "vendor-stated context":
         bits.append("native context %s from the vendor card (config max_position_embeddings "
@@ -633,26 +681,80 @@ def _read_safetensors_header(url, max_header=64 * 1024 * 1024):
 
 def _index(model_id):
     """weight_map from the safetensors index, or from a single-file header."""
-    name = "model.safetensors.index.json"
-    r = get("%s/%s/raw/main/%s" % (RAW, model_id, name))
-    if r is not None and r.status_code == 200:
-        try:
-            wm = r.json().get("weight_map") or {}
-            if wm:
-                return wm
-        except ValueError:
-            pass            # an LFS pointer: raw/ serves it unresolved, so try resolve/
-    r = get("%s/%s/resolve/main/%s" % (RAW, model_id, name))
-    if r is not None and r.status_code == 200:
-        try:
-            return r.json().get("weight_map") or {}
-        except ValueError:
-            pass
+    for name in ("model.safetensors.index.json", "consolidated.safetensors.index.json"):
+        r = get("%s/%s/raw/main/%s" % (RAW, model_id, name))
+        if r is not None and r.status_code == 200:
+            try:
+                wm = r.json().get("weight_map") or {}
+                if wm:
+                    return wm
+            except ValueError:
+                pass            # an LFS pointer: raw/ serves it unresolved, so try resolve/
+        r = get("%s/%s/resolve/main/%s" % (RAW, model_id, name))
+        if r is not None and r.status_code == 200:
+            try:
+                wm = r.json().get("weight_map") or {}
+                if wm:
+                    return wm
+            except ValueError:
+                pass
     hdr = _read_safetensors_header(
         "%s/%s/resolve/main/model.safetensors" % (RAW, model_id))
     if hdr:
         return {k: "model.safetensors" for k in hdr if k != "__metadata__"}
     return {}
+
+
+def verify_ml5(model_id, c, out, wmap):
+    """Mistral Large 5 / NemoChonk layout check.
+
+    Tensor layer numbers are sublayer positions in hybrid_layer_pattern. Full
+    attention blocks own wk/wq/wv/wo and an indexer, while GDP linear layers own
+    k/q/v_conv1d and decay tensors. Confirm the full-attention sublayer set
+    matches the pattern's `*` positions, then check the sampled wk out_features
+    against the computed MQA KV width.
+    """
+    problems, checked = [], 0
+    pat = c.get("_ml5_pattern") or ""
+    expected = [i for i, ch in enumerate(pat) if ch == "*"]
+    attn = {}
+    for name in wmap:
+        if skip_tensor(name):
+            continue
+        m = re.match(r"layers\.(\d+)\.attention\.(.+)$", name)
+        if m:
+            attn.setdefault(int(m.group(1)), set()).add(m.group(2))
+    full = sorted(i for i, rests in attn.items()
+                  if not any(r.startswith(("k_conv1d", "q_conv1d", "v_conv1d", "decay."))
+                             for r in rests))
+    if full != expected:
+        problems.append("tensors show full attention on sublayers %s, pattern expects %s"
+                        % (full[:12], expected))
+    sample = sorted({full[0], full[len(full) // 2], full[-1]}) if full else []
+    geo = layer_geometry(c, "full_attention", 0)
+    want = geo["width"] // (2 * BYTES)
+    for sub in sample:
+        tname = "layers.%d.attention.wk.weight" % sub
+        if tname not in wmap:
+            problems.append("full-attention sublayer %d has no attention.wk.weight" % sub)
+            continue
+        hdr = _read_safetensors_header(
+            "%s/%s/resolve/main/%s" % (RAW, model_id, wmap[tname]))
+        if not hdr:
+            continue
+        meta = hdr.get(tname)
+        if not meta or "shape" not in meta:
+            continue
+        got = meta["shape"][0]
+        checked += 1
+        if got != want:
+            problems.append("sublayer %d %s: tensor out=%d, computed=%d"
+                            % (sub, tname.rsplit(".", 2)[-2], got, want))
+    out["verified"] = bool(checked) and not problems
+    out["verify_checked"] = checked
+    if problems:
+        out["verify_notes"] = "; ".join(problems[:4])
+    return problems
 
 
 def verify(model_id, cfg, out, wmap=None, mods=None):
@@ -669,6 +771,8 @@ def verify(model_id, cfg, out, wmap=None, mods=None):
     if not wmap:
         out["verify_notes"] = "no safetensors index in repo"
         return problems
+    if c.get("_ml5_sublayers") is not None:
+        return verify_ml5(model_id, c, out, wmap)
 
     rx = marker_regex(c)
     names = {}

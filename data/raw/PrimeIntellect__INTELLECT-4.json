@@ -1,0 +1,149 @@
+{
+  "model_id": "PrimeIntellect/INTELLECT-4",
+  "scores": [
+    {
+      "benchmark": "DeepSWE 1.1",
+      "score": 58.0,
+      "metric": "%",
+      "subtask": "Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Evaluated in native Prime Agent RLM harness at highest reasoning effort (max)."
+    },
+    {
+      "benchmark": "SWE-sweep",
+      "score": 2.35,
+      "metric": "%",
+      "subtask": "Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Evaluated in native Prime Agent RLM harness at highest reasoning effort (max)."
+    },
+    {
+      "benchmark": "ProgramBench",
+      "score": 16.5,
+      "metric": "%",
+      "subtask": "almost solved, Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Card row 'ProgramBench (alm. res.)' — almost-solved subset, not full solves. Evaluated in native Prime Agent RLM harness at max reasoning."
+    },
+    {
+      "benchmark": "Terminal-Bench 2.1",
+      "score": 81.0,
+      "metric": "%",
+      "subtask": "Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Evaluated in native Prime Agent RLM harness at highest reasoning effort (max)."
+    },
+    {
+      "benchmark": "AutomationBench",
+      "score": 74.5,
+      "metric": "%",
+      "subtask": "v1.0.6, Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Card row 'AutomationBench v1.0.6'. Evaluated in native Prime Agent RLM harness at max reasoning."
+    },
+    {
+      "benchmark": "PI-AutomationBench",
+      "score": 89.5,
+      "metric": "%",
+      "subtask": "Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Prime Intellect's audited variant of AutomationBench with corrected task specifications; distinct from the canonical AutomationBench column."
+    },
+    {
+      "benchmark": "EnterpriseOps-Gym",
+      "score": 45.0,
+      "metric": "%",
+      "subtask": "Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Evaluated in native Prime Agent RLM harness at highest reasoning effort (max)."
+    },
+    {
+      "benchmark": "APEX-Agents v1.1",
+      "score": 64.3,
+      "metric": "%",
+      "subtask": "pass@1, Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Card row 'APEX-Agents 1.1 (pass@1)'. Evaluated in native Prime Agent RLM harness at max reasoning."
+    },
+    {
+      "benchmark": "GDP.pdf",
+      "score": 16.3,
+      "metric": "%",
+      "subtask": "text-only (LiteParse), Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Card row 'GDP.pdf 1.0'. Model is text-only, so it reads text extracted from each PDF by LiteParse. Evaluated in native Prime Agent RLM harness at max reasoning."
+    },
+    {
+      "benchmark": "PI-OfficeQA v2",
+      "score": 76.3,
+      "metric": "%",
+      "subtask": "Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Prime Intellect's audited variant of OfficeQA Pro v2 with corrected task specifications; distinct from the canonical Office-QA-Pro v2 column."
+    },
+    {
+      "benchmark": "HLE",
+      "score": 68.3,
+      "metric": "%",
+      "subtask": "Diamond, text only, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Card row 'HLE-Diamond (text only)'; recorded as the HLE family with the subset in subtask. Evaluated in native Prime Agent RLM harness at max reasoning."
+    },
+    {
+      "benchmark": "RuneScapeBench",
+      "score": 5.19,
+      "metric": "%",
+      "subtask": "30m log-skill, Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Card row 'RuneScapeBench (30m log-skill)'. Evaluated in native Prime Agent RLM harness at max reasoning."
+    },
+    {
+      "benchmark": "FutureSim",
+      "score": 0.117,
+      "metric": "Brier Skill",
+      "subtask": "Brier Skill, Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Card row 'FutureSim (Brier Skill)'; not a percentage. Evaluated in native Prime Agent RLM harness at max reasoning."
+    },
+    {
+      "benchmark": "GameDevBench",
+      "score": 58.1,
+      "metric": "%",
+      "subtask": "Prime Agent, max reasoning",
+      "source": "huggingface-model-card",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "notes": "Evaluated in native Prime Agent RLM harness at highest reasoning effort (max)."
+    }
+  ],
+  "gaps": [
+    "GPQA Diamond",
+    "AIME 2026",
+    "HMMT Feb 2026",
+    "SWE-bench Verified",
+    "SWE-bench Pro",
+    "IFEval",
+    "IFBench",
+    "τ³-bench",
+    "SciCode",
+    "LiveCodeBench v6",
+    "AA-LCR",
+    "MATH500",
+    "MMLU-Pro",
+    "AA cross-check 2026-12-19: Artificial Analysis lists only INTELLECT-3 from Prime Intellect and has no INTELLECT-4 model page yet, so no AA gap-fill is available."
+  ],
+  "conflicts": [],
+  "retrieved_at": "2026-12-19T10:00:00Z"
+}
